@@ -1,5 +1,9 @@
-import PageData
-import PageExp
+module
+
+public import PageData
+public import PageExp
+
+@[expose] public section
 
 /-! Fixed-degree Taylor translations for dyadic squares. All arithmetic
 in the Boolean verifier is integer arithmetic. -/

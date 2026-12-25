@@ -1,4 +1,8 @@
-import PagePivot
+module
+
+public import PagePivot
+
+@[expose] public section
 
 /-! The row comparison uses induction on the sum of all current orders
 and all active column sizes. The right-hand side is independent of row count. -/
@@ -49,9 +53,9 @@ theorem charge_lower (a : Rates) (k : Orders) (c : Col) (hc : 1 < k c) :
       ∑ i ∈ univ.erase c, a i * k i := by
     apply sum_congr rfl
     intro i hi
-    rw [lowerOrder,if_neg (mem_erase.mp hi).1]
+    rw [lowerOrder,ite_eq_right (mem_erase.mp hi).1]
   rw [charge,charge,← sum_erase_add _ _ (mem_univ c), ← sum_erase_add _ (fun i => a i*(k i:ℝ)) (mem_univ c)]
-  rw [he,lowerOrder,if_pos rfl,Nat.cast_sub (by omega : 1 ≤ k c),Nat.cast_one]
+  rw [he,lowerOrder,ite_eq_left rfl,Nat.cast_sub (by omega : 1 ≤ k c),Nat.cast_one]
   ring
 
 theorem ceiling_cut [DecidableEq I] (h : Fine T d τ n) (L : I → ℝ) (k : Orders) (Y : I → Finset V)
@@ -108,7 +112,7 @@ theorem column_cost [DecidableEq I] (h : Fine T d τ n) (hw : Allowed T.toTest �
     rw [← sum_image (f:=fun c => T.a c * (k c:ℝ)) (s:=univ) h.approved.inj.injOn]
     exact sum_le_sum_of_subset_of_nonneg (subset_univ _) fun c _ _ =>
       mul_nonneg (h.approved.apos c).le (Nat.cast_nonneg _)
-  apply le_trans _ (add_le_add_right (add_le_add_right hsub (dot T.t L)) (d * volume Y))
+  apply le_trans _ (add_le_add_left (add_le_add_left hsub (dot T.t L)) (d * volume Y))
   rw [dot,dot,volume,mul_sum,← sum_add_distrib,← sum_add_distrib]
   apply sum_le_sum
   intro j _

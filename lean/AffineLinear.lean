@@ -1,5 +1,9 @@
-import AffineGrid
-import TwinData
+module
+
+public import AffineGrid
+public import TwinData
+
+@[expose] public section
 open Real Finset Page.Checked Page.Cells
 namespace Page.Affine
 

@@ -1,4 +1,8 @@
-import PageTerms
+module
+
+public import PageTerms
+
+@[expose] public section
 
 /-! The paired test for a level-two shape. A single sign choice pays the
 buffer on the cube and the entire polynomial outside it. -/
@@ -78,7 +82,7 @@ private theorem cube_scalar {ε u r : ℝ} {n : ℕ}
     linarith only [(abs_le.mp (Real.abs_exp_sub_one_sub_id_le ht)).2, hrem, hslope]
   calc
     exp u = exp ε * exp ((u - ε) / n) ^ n := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add, mul_div_cancel₀ _ hn0.ne', add_sub_cancel]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, mul_div_cancel₀ _ hn0.ne', add_sub_cancel]
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (exp_nonneg _) hbase n) (exp_nonneg _)
 
@@ -240,7 +244,7 @@ private theorem paired_bill (P : Polynomial) (u v t t' x x' a : ℝ) :
 private theorem sign_fee :
     1 / 10 ^ 11 * (2 : ℝ) ^ Fintype.card (Fin 2) * exp (8 * log 2) = 4 * 2 ^ 8 / 10 ^ 11 := by
   have h : exp (8 * log 2) = 2 ^ 8 := by
-    rw [show (8 : ℝ) = ((8 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul,
+    rw [show (8 : ℝ) = ((8 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul,
       Real.exp_log (by norm_num)]
   rw [h, Fintype.card_fin]
   norm_num

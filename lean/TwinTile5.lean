@@ -1,4 +1,8 @@
-import TwinCheck
+module
+
+public import TwinCheck
+
+@[expose] public section
 
 open Page.Box
 namespace Page.Twin

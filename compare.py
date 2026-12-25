@@ -40,7 +40,7 @@ def compact_rows():
     # Reconstruct a sorted list by validating the binary tree's branch indices.
     src = (BASE / 'lean' / 'AffineBook.lean').read_text(encoding='utf-8')
     blocks = {}
-    parts = re.split(r'private def (book\w+) : BookTree :=', src)
+    parts = re.split(r'(?m)^def (book\w+) : BookTree :=', src)
     for name, body in zip(parts[1::2], parts[2::2]):
         body = body.split('/--', 1)[0].strip()
         tokens = iter(re.findall(r'book[A-Za-z0-9]+|\d+|rfl', body))

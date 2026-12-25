@@ -1,8 +1,12 @@
-import AffineStatement
-import AffineClosing
-import AffineFiniteCover
-import AffineBook
-import AffineLinear
+module
+
+public import AffineStatement
+public import AffineClosing
+public import AffineFiniteCover
+public import AffineBook
+public import AffineLinear
+
+@[expose] public section
 
 /-! Keep four asymmetric forms in addition to the symmetric form. -/
 open Finset Real

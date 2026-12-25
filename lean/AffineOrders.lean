@@ -1,7 +1,11 @@
-import AffineStatement
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Positivity
+module
+
+public import AffineStatement
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Moving from a strict logarithmic threshold to the integer Ramsey
 number costs only an absolute additive constant, for all three orders. -/

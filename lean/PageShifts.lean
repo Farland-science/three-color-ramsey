@@ -1,4 +1,8 @@
-import PageStationary
+module
+
+public import PageStationary
+
+@[expose] public section
 
 /-! Changing the shift in just one column controls the pressure ratio on
 all but a small amount of row mass. -/
@@ -83,7 +87,7 @@ theorem shift_control (j : I) (l : ℝ) (hl : 19/20 ≤ l) (hu : l ≤ 21/20) :
   rcases (P.μ.nonneg i).eq_or_lt with hzero|hpos
   · rw [← hzero,zero_mul,mul_zero]
     exact mul_nonneg (pow_nonneg hp _) (row_nn _ _ _ _ _)
-  rw [P.shifted_row j l hpos,P.distrib i,if_pos hi,← mul_assoc P.S,
+  rw [P.shifted_row j l hpos,P.distrib i,ite_eq_left hi,← mul_assoc P.S,
     mul_div_cancel₀ _ P.Spos.ne',mul_pow]
   exact le_of_eq (mul_left_comm _ _ _)
 

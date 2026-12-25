@@ -1,4 +1,8 @@
-import PageQuad
+module
+
+public import PageQuad
+
+@[expose] public section
 
 namespace Page.Fast
 open Page.Box

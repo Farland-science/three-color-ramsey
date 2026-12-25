@@ -1,5 +1,9 @@
-import AffineBook
-import AffineLinear
+module
+
+public import AffineBook
+public import AffineLinear
+
+@[expose] public section
 
 /-! List certificates for consecutive one-column indices. The left summand
 carries a threshold for an empty region. The right carries a full record. -/

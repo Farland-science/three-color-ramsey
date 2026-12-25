@@ -1,4 +1,8 @@
-import AffineLinear
+module
+
+public import AffineLinear
+
+@[expose] public section
 
 /-! Soundness of the affine one-column comparison, including empty regions. -/
 

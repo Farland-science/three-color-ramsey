@@ -1,4 +1,8 @@
-import AffinePair
+module
+
+public import AffinePair
+
+@[expose] public section
 
 /-! Soundness of the affine pair fee at one endpoint.
 Adapted from PageFeeSound with direct prices and the eight-unit mass allowance. -/

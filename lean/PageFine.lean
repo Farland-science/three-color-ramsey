@@ -1,4 +1,9 @@
-import PageRoom
+module
+
+public import PageRoom
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+
+@[expose] public section
 
 /-! The variational argument only needs a single even power. Select it
 after the density margin and the finite collection of tilt tolerances. -/

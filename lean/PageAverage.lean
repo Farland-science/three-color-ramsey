@@ -1,4 +1,8 @@
-import PageDiagonal
+module
+
+public import PageDiagonal
+
+@[expose] public section
 
 /-! Average first over rows at a fixed pivot and then over pivots. The
 one weighted Gram lower bound concerns exactly the same retained rows. -/
@@ -121,15 +125,15 @@ theorem lower (inp : Inputs) :
   apply le_of_eq
   rw [← sum_subset (subset_univ P.F) (f:=fun v => ∑ i, w v * w i * P.T.Q (P.gram v i)) (by
     intro v _ hv
-    simp only [w,if_neg hv,zero_mul,sum_const_zero])]
+    simp only [w,ite_eq_right hv,zero_mul,sum_const_zero])]
   apply sum_congr rfl
   intro v hv
   rw [← sum_subset (subset_univ P.F) (f:=fun i => w v * w i * P.T.Q (P.gram v i)) (by
     intro i _ hi
-    simp only [w,if_neg hi,mul_zero,zero_mul])]
+    simp only [w,ite_eq_right hi,mul_zero,zero_mul])]
   apply sum_congr rfl
   intro i hi
-  simp only [w,if_pos hv,if_pos hi]
+  simp only [w,ite_eq_left hv,ite_eq_left hi]
 
 include P in
 theorem impossible (inp : Inputs) : False :=

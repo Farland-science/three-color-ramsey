@@ -1,4 +1,8 @@
-import AffData
+module
+
+public import AffData
+
+@[expose] public section
 
 /-!
 Verified integer comparison of polynomials in three real variables.
@@ -12,7 +16,7 @@ noncomputable section
 open Finset
 namespace Page.Affine.Bernstein
 
-private theorem no_carry {ι : Type} (B : ℕ) (s : Finset ι) (c : ι → ℤ) (n : ι → ℕ)
+theorem no_carry {ι : Type} (B : ℕ) (s : Finset ι) (c : ι → ℤ) (n : ι → ℕ)
     (g : ℕ → ℝ) (k : ℕ) (hk : ∀ i ∈ s, n i < k) (hm : ∑ i ∈ s, |c i| < (B : ℤ))
     (hz : ∑ i ∈ s, c i * (B : ℤ) ^ n i = 0) :
     ∑ i ∈ s, (c i : ℝ) * g (n i) = 0 := by
@@ -64,26 +68,26 @@ private theorem no_carry {ι : Type} (B : ℕ) (s : Finset ι) (c : ι → ℤ) 
     exact (sum_congr rfl fun i hi => congrArg ((c i : ℝ) * ·) (congrArg g (step i hi).symm)).trans
       (ih v (fun i => n i - 1) (fun j => g (j+1)) hk' (small v (filter_subset _ _)) rem)
 
-private def base : ℕ := 2^224
+def base : ℕ := 2^224
 
-private structure Mon where
+structure Mon where
   a : ℕ
   t : ℕ
   e : ℕ
   c : ℤ
 
-private def Mon.idx (m : Mon) := m.a + 10*m.t + 100*m.e
-private def Mon.pack (m : Mon) : ℤ := m.c * (base : ℤ)^m.idx
-private def Mon.value (m : Mon) (x y z : ℝ) : ℝ := m.c * x^m.a * y^m.t * z^m.e
-private def Mon.prod (m n : Mon) : Mon := ⟨m.a+n.a, m.t+n.t, m.e+n.e, m.c*n.c⟩
+def Mon.idx (m : Mon) := m.a + 10*m.t + 100*m.e
+def Mon.pack (m : Mon) : ℤ := m.c * (base : ℤ)^m.idx
+def Mon.value (m : Mon) (x y z : ℝ) : ℝ := m.c * x^m.a * y^m.t * z^m.e
+def Mon.prod (m n : Mon) : Mon := ⟨m.a+n.a, m.t+n.t, m.e+n.e, m.c*n.c⟩
 
-private theorem Mon.prod_pack (m n : Mon) : (m.prod n).pack = m.pack * n.pack := by
+theorem Mon.prod_pack (m n : Mon) : (m.prod n).pack = m.pack * n.pack := by
   have h : (m.prod n).idx = m.idx + n.idx := by unfold idx prod; simp only; omega
   rw [pack, h, pow_add, pack, pack]
   change m.c*n.c * _ = _
   ring
 
-private theorem Mon.prod_value (m n : Mon) (x y z : ℝ) :
+theorem Mon.prod_value (m n : Mon) (x y z : ℝ) :
     (m.prod n).value x y z = m.value x y z * n.value x y z := by
   simp only [value, prod, pow_add, Int.cast_mul]
   ring
@@ -95,13 +99,13 @@ structure Code where
   mass : ℤ
   key : ℤ
 
-private def Valid (p : Code) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
+def Valid (p : Code) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∃ (ι : Type) (_ : Fintype ι) (m : ι → Mon),
     (∀ i, (m i).a ≤ p.a ∧ (m i).t ≤ p.t ∧ (m i).e ≤ p.e) ∧
     (∑ i, |(m i).c|) = p.mass ∧ (∑ i, (m i).pack) = p.key ∧
     ∀ x y z, (∑ i, (m i).value x y z) = f x y z
 
-private theorem Valid.zero {p : Code} {f : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f)
+theorem Valid.zero {p : Code} {f : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f)
     (ha : p.a < 10) (ht : p.t < 10) (he : p.e < 10)
     (hm : p.mass < (base : ℤ)) (hz : p.key = 0) (x y z : ℝ) : f x y z = 0 := by
   obtain ⟨ι, inst, m, h, hmass, hkey, hval⟩ := hp
@@ -120,22 +124,22 @@ private theorem Valid.zero {p : Code} {f : ℝ → ℝ → ℝ → ℝ} (hp : Va
   have h3 : (m i).idx/100 = (m i).e := by unfold Mon.idx; omega
   simp only [Mon.value, g, h1, h2, h3, mul_assoc]
 
-private def single (m : Mon) : Code := ⟨m.a, m.t, m.e, |m.c|, m.pack⟩
+def single (m : Mon) : Code := ⟨m.a, m.t, m.e, |m.c|, m.pack⟩
 
-private def add (p q : Code) : Code :=
+def add (p q : Code) : Code :=
   ⟨max p.a q.a, max p.t q.t, max p.e q.e, p.mass+q.mass, p.key+q.key⟩
 
-private def mul (p q : Code) : Code :=
+def mul (p q : Code) : Code :=
   ⟨p.a+q.a, p.t+q.t, p.e+q.e, p.mass*q.mass, p.key*q.key⟩
 
-private theorem Valid.congr {p : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f)
+theorem Valid.congr {p : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f)
     (h : ∀ x y z, f x y z = g x y z) : Valid p g := by
   exact (show f = g from funext fun x => funext fun y => funext fun z => h x y z) ▸ hp
 
-private theorem single_valid (m : Mon) : Valid (single m) m.value := by
+theorem single_valid (m : Mon) : Valid (single m) m.value := by
   refine ⟨Unit, inferInstance, fun _ => m, ?_, ?_, ?_, ?_⟩ <;> simp [single]
 
-private theorem add_valid {p q : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f) (hq : Valid q g) :
+theorem add_valid {p q : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f) (hq : Valid q g) :
     Valid (add p q) (fun x y z => f x y z + g x y z) := by
   obtain ⟨ι, _, m, hm, hmass, hkey, hval⟩ := hp
   obtain ⟨κ, _, n, hn, hmass', hkey', hval'⟩ := hq
@@ -153,7 +157,7 @@ private theorem add_valid {p q : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp :
     rw [Fintype.sum_sum_type]
     exact congrArg₂ (· + ·) (hval x y z) (hval' x y z)
 
-private theorem mul_valid {p q : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f) (hq : Valid q g) :
+theorem mul_valid {p q : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f) (hq : Valid q g) :
     Valid (mul p q) (fun x y z => f x y z * g x y z) := by
   obtain ⟨ι, _, m, hm, hmass, hkey, hval⟩ := hp
   obtain ⟨κ, _, n, hn, hmass', hkey', hval'⟩ := hq
@@ -170,9 +174,9 @@ private theorem mul_valid {p q : Code} {f g : ℝ → ℝ → ℝ → ℝ} (hp :
     rw [Fintype.sum_prod_type]
     simp only [Mon.prod_value, ← mul_sum, ← sum_mul, hval, hval']
 
-private def powers (p : Code) (n : ℕ) := Nat.repeat (mul p) n (single ⟨0,0,0,1⟩)
+def powers (p : Code) (n : ℕ) := Nat.repeat (mul p) n (single ⟨0,0,0,1⟩)
 
-private theorem powers_valid {p : Code} {f : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f) (n : ℕ) :
+theorem powers_valid {p : Code} {f : ℝ → ℝ → ℝ → ℝ} (hp : Valid p f) (n : ℕ) :
     Valid (powers p n) (fun x y z => f x y z ^ n) := by
   induction n with
   | zero =>
@@ -218,9 +222,9 @@ instance : Pow Packed ℕ :=
   ⟨fun p n => ⟨fun x y z => p.val x y z ^ n, powers p.num n, p.den^n, pow_pos p.pos n,
     (powers_valid p.valid n).congr fun x y z => by rw [Nat.cast_pow, mul_pow]⟩⟩
 
-private def scale (p : Packed) (d : ℕ) := mul (nat (d/p.den)).num p.num
+def scale (p : Packed) (d : ℕ) := mul (nat (d/p.den)).num p.num
 
-private theorem scale_valid (p : Packed) (d : ℕ) (h : p.den ∣ d) :
+theorem scale_valid (p : Packed) (d : ℕ) (h : p.den ∣ d) :
     Valid (scale p d) (fun x y z => d * p.val x y z) := by
   refine (mul_valid (nat (d/p.den)).valid p.valid).congr fun x y z => ?_
   simp only [nat, Nat.cast_one, one_mul, ← mul_assoc, ← Nat.cast_mul, Nat.div_mul_cancel h]
@@ -249,7 +253,7 @@ def divNat (p : Packed) (k : ℕ) (hk : 0 < k) : Packed :=
 def withVal (p : Packed) (f : ℝ → ℝ → ℝ → ℝ) (h : ∀ x y z, p.val x y z = f x y z) : Packed :=
   ⟨f, p.num, p.den, p.pos, p.valid.congr fun x y z => congrArg ((p.den : ℝ) * ·) (h x y z)⟩
 
-private def diff (p q : Packed) := (p - q).num
+def diff (p q : Packed) := (p - q).num
 def check (p q : Packed) : Bool :=
   let d := diff p q
   decide (d.a < 10 ∧ d.t < 10 ∧ d.e < 10 ∧ d.mass < (base : ℤ) ∧ d.key = 0)

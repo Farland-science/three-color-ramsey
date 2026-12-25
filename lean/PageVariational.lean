@@ -1,4 +1,8 @@
-import PageColumn
+module
+
+public import PageColumn
+
+@[expose] public section
 
 /-! Finite graph comparison interfaces. B is the family of column kernels.
 The shifts are subtracted before any reweighting. -/

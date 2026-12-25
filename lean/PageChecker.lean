@@ -1,4 +1,8 @@
-import PageTree
+module
+
+public import PageTree
+
+@[expose] public section
 
 /-! A common cover for several choices of local exponential comparisons. -/
 namespace Page.Box

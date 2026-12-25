@@ -1,4 +1,8 @@
-import AffineCycle
+module
+
+public import AffineCycle
+
+@[expose] public section
 
 open Finset Real
 namespace Page.Affine

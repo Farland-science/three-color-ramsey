@@ -1,6 +1,10 @@
-import AffineRaw
-import PageScaledExp
-import PageFraction
+module
+
+public import AffineRaw
+public import PageScaledExp
+public import PageFraction
+
+@[expose] public section
 
 /-! Integer representation and purely computational tests for one profile row. -/
 open Finset Real Profile Page.Cells

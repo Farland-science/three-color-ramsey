@@ -1,4 +1,8 @@
-import AffineGrades
+module
+
+public import AffineGrades
+
+@[expose] public section
 
 /-! Uniform replacement of the exponential envelope by positive-part powers.
 On the cube we spend ε per coordinate. Outside it one signed test alone
@@ -40,7 +44,7 @@ private theorem envelope_scalar {ε u r : ℝ} {n : ℕ}
     linarith only [(abs_le.mp (Real.abs_exp_sub_one_sub_id_le ht)).2, hrem, hslope]
   calc
     exp u = exp ε * exp ((u - ε) / n) ^ n := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add, mul_div_cancel₀ _ hn0.ne', add_sub_cancel]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, mul_div_cancel₀ _ hn0.ne', add_sub_cancel]
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (exp_nonneg _) hbase n) (exp_nonneg _)
 
@@ -61,7 +65,7 @@ private theorem envelope_cube {δ ε : ℝ} {n : ℕ} (hcard : Fintype.card I �
   rw [dot, Real.exp_sum]
   calc
     _ ≤ ∏ j, exp ε * (max 0 (1 + z j * r j * x j / n)) ^ n := by
-      apply Finset.prod_le_prod (fun _ _ => exp_nonneg _)
+      apply Finset.prod_le_prod₀ (fun _ _ => exp_nonneg _)
       intro j _
       have hu : |z j * x j| ≤ 500 := by
         rw [abs_mul]
@@ -70,7 +74,7 @@ private theorem envelope_cube {δ ε : ℝ} {n : ℕ} (hcard : Fintype.card I �
       rw [mul_comm (z j) (r j), mul_assoc (r j)]
       exact envelope_scalar hε hn hscale hu (hr j)
     _ = exp (Fintype.card I * ε) * tent n z r x := by
-      rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Real.exp_nat_mul, tent]
+      rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Real.exp_natCast_mul, tent]
     _ ≤ _ := mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hd) (envelope_nonneg _ _ _ _)
 
 -- At the boundary, 112 powers buy 22000. Bernoulli on the ratio
@@ -120,11 +124,11 @@ private theorem envelope_match {r x : ℝ} (hr : |r - 1| ≤ 1 / 20) :
     19 / 100 * |x| ≤ signTilt (if 0 ≤ x then true else false) * r * x := by
   have hr' : 19 / 20 ≤ r := by linarith only [(abs_le.mp hr).1]
   by_cases h : 0 ≤ x
-  · rw [if_pos h, abs_of_nonneg h]
+  · rw [ite_eq_left h, abs_of_nonneg h]
     change 19 / 100 * x ≤ 20 / 100 * r * x
     linarith only [h, mul_le_mul_of_nonneg_right hr' h]
   · have hx := le_of_not_ge h
-    rw [if_neg h, abs_of_nonpos hx]
+    rw [ite_eq_right h, abs_of_nonpos hx]
     change 19 / 100 * -x ≤ -20 / 100 * r * x
     linarith only [hx, mul_le_mul_of_nonpos_right hr' hx]
 
@@ -151,10 +155,10 @@ private theorem envelope_tail (n : ℕ) (r x : I → ℝ)
   refine le_trans ?_ (envelope_signed_le n r x b)
   calc
     _ = ∏ k : I, if k = j then (1 + 19 / 100 * |x k| / (n : ℝ)) ^ n else 1 := by
-      rw [Finset.prod_ite_eq', if_pos (Finset.mem_univ j)]
+      rw [Finset.prod_ite_eq', ite_eq_left (Finset.mem_univ j)]
     _ ≤ tent n (fun k => signTilt (b k)) r x := by
       unfold tent
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro k _
         split <;> positivity
       · intro k _

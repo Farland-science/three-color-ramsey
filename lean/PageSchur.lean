@@ -1,4 +1,8 @@
-import PageTests
+module
+
+public import PageTests
+
+@[expose] public section
 
 /-! Schur closure and the two polynomial envelopes for the Ramsey comparison. -/
 

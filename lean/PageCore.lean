@@ -1,7 +1,11 @@
-import ProfileBase
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Tactic.FinCases
+module
+
+public import ProfileBase
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Shared conventions. All logarithms are natural. A diagonal entry of
 a coloring is ignored, even when row and column sets overlap. -/

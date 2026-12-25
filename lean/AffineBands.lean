@@ -1,4 +1,8 @@
-import AffinePair
+module
+
+public import AffinePair
+
+@[expose] public section
 
 /-! Soundness of the two-column bands. All real points in a checked band use
 the same polynomial, masses and prices. Only the density thresholds vary. -/

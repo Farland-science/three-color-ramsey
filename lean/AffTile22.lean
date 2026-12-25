@@ -1,4 +1,8 @@
-import AffVerify
+module
+
+public import AffVerify
+
+@[expose] public section
 
 namespace Page.Affine.Box
 

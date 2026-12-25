@@ -1,4 +1,8 @@
-import PageTests
+module
+
+public import PageTests
+
+@[expose] public section
 
 /-! A variational condition on a probability law over rows and one column.
 The row and column sets are embedded in the same finite ambient type. -/

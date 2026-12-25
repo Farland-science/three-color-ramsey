@@ -1,4 +1,8 @@
-import PageShape
+module
+
+public import PageShape
+
+@[expose] public section
 
 /-! A strictly feasible price remains feasible under small simultaneous
 changes to the thresholds, weights and diagonal allowance. -/
@@ -47,7 +51,7 @@ private theorem price_cont (ha : T.certified) : ContinuousAt (price T) 0 := by
     · exact ((continuousAt_const.sub hp').mul continuousAt_const).mul continuousAt_const
   have hc (z : I → ℝ) (hg : ∀ j, Guard (T.p j) (z j)) (hz : ∀ j, z j ≤ 1) :
       ContinuousAt (fun d => cost (shiftedT T d) (shiftedP T d) z) 0 := by
-    exact tendsto_finset_sum _ fun j _ =>
+    exact tendsto_finsetSum _ fun j _ =>
       ((continuousAt_const.add continuousAt_id).mul (he j _ (hg j) (hz j)) :
         ContinuousAt (fun d => shiftedT T d j * entropy (shiftedP T d j) (z j)) 0)
   have ht (c : Col) : ContinuousAt (fun d => testPrice T d c) 0 :=
@@ -55,14 +59,14 @@ private theorem price_cont (ha : T.certified) : ContinuousAt (price T) 0 := by
       (continuousAt_const.mul continuousAt_id)))
   have hs : ContinuousAt (fun d => ∑ c, T.b c *
       ((Real.exp (-T.a c)+d)*testPrice T d c)) 0 :=
-    tendsto_finset_sum _ fun c _ =>
+    tendsto_finsetSum _ fun c _ =>
       (continuousAt_const.mul ((continuousAt_const.add continuousAt_id).mul (ht c)) :
         ContinuousAt (fun d => T.b c*((Real.exp (-T.a c)+d)*testPrice T d c)) 0)
   have hu (a : Fin 6) : ContinuousAt (fun d => auxPrice T d a) 0 :=
     Real.continuous_exp.continuousAt.comp ((hc (T.w a) (ha.wguard a) (ha.whi a)).add
       (continuousAt_const.mul continuousAt_id))
   have hv : ContinuousAt (fun d => ∑ a, T.e a * auxPrice T d a) 0 :=
-    tendsto_finset_sum _ fun a _ =>
+    tendsto_finsetSum _ fun a _ =>
       (continuousAt_const.mul (hu a) : ContinuousAt (fun d => T.e a*auxPrice T d a) 0)
   have hw : ContinuousAt (fun d => T.buf*2^(Fintype.card I)*signPrice T d) 0 := by
     unfold signPrice; fun_prop
@@ -81,7 +85,7 @@ theorem room_exists (ha : T.certified) : ∃ d, Room T d := by
   have hp : price T 0 < T.C*(1-0)^2 := by simpa using price_at_zero ha
   have hm := (price_cont ha).eventually_lt hc hp
   have ht : ContinuousAt (fun d => ∑ j, shiftedT T d j) 0 :=
-    (continuous_finset_sum _ fun j _ =>
+    (continuous_finsetSum _ fun j _ =>
       (continuous_const.add continuous_id : Continuous (fun d => shiftedT T d j))).continuousAt
   have hu := ht.eventually_lt (continuousAt_const (y:=T.cap)) (by
     simpa only [shiftedT,add_zero] using ha.total)

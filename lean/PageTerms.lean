@@ -1,6 +1,10 @@
-import PageAim
+module
 
-import Mathlib.Data.Fin.VecNotation
+public import PageAim
+
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 open Finset Real Profile
 noncomputable section

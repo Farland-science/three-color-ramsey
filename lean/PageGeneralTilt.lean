@@ -1,4 +1,8 @@
-import PageAim
+module
+
+public import PageAim
+
+@[expose] public section
 
 /-!
 # Two-value tilts on the full density domain

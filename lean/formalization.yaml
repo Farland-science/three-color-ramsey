@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Simultaneous affine bounds for three-color Ramsey numbers"
+  description: >-
+    For every three-colouring of the edges of a complete graph, how many
+    vertices force a red clique of order a, a blue clique of order b or a
+    green clique of order c? We prove that the logarithm of the least such
+    order is at most 0.97706(a+b+c) plus one absolute constant, uniformly
+    for all positive integers a, b and c. For equal targets k the upper
+    limit of the k-th roots is at most exp(2.93118), strictly below
+    18.749742144. In particular, fewer than 18.75^k vertices suffice for
+    all sufficiently large k. The proof controls a family of affine
+    bounds simultaneously, allowing comparisons to depend on one another
+    in cycles.
+  authors:
+    - "Nikita Lebedev"
+  responsible_maintainers:
+    - "Nikita Lebedev"
+  license: "CC-BY-4.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "05C35"]
+
+sources:
+  - title: "Simultaneous affine bounds for three-color Ramsey numbers"
+    authors: ["Nikita Lebedev"]
+    type: paper
+    id: "https://github.com/Farland-science/three-color-ramsey/blob/14e2e58d7da575c55e327aeb27f26e245f74dd4c/paper/affine.pdf"
+    location: "https://farland.science/papers/three-color-ramsey.pdf"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1.1, its diagonal consequence and the strict bound in the
+      abstract of the December 25, 2026 preprint. The implementation uses
+      the smaller certificate described on page 12.
+  - title: "Multicolor Ramsey bounds by simultaneous common neighborhoods"
+    authors: ["Thomas Shanahan"]
+    type: paper
+    id: "https://hexagonmath.org/abs/2612.06657v1"
+    relationship: background
+    note: >-
+      Theorem 2.5 and Section 3 motivate the host comparison and excess
+      argument. The current proof bounds the excess over all supports at
+      once. It does not assume an earlier numerical Ramsey estimate.
+  - title: "Reading books with weights improves Ramsey upper bounds"
+    authors: ["Jaehoon Kim", "Hong Liu"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.22375v1"
+    relationship: background
+    note: "Weighted induction. The paper and the proof guide give the full attribution."
+
+related_formalizations:
+  - id: "https://github.com/Farland-science/three-color-ramsey/tree/14e2e58d7da575c55e327aeb27f26e245f74dd4c/lean"
+    relationship: builds-on
+    note: >-
+      Port of the author's Lean 4.24.0 development to the Lean module
+      system. The 1,414 supports and the mathematical estimates are the
+      same. A separate Challenge now states each result using a single
+      definition of the three-parameter Ramsey number.
+  - id: "https://github.com/math-optimization-problems/c17c-three-color-diagonal-ramsey/tree/1008961fca334ebe69451ecf88985f2e02704137/upper-bound-lean"
+    relationship: independent
+    note: >-
+      G. Du gives the earlier eventual base 383/20 for three equal targets.
+      No declaration or numerical estimate from that project is imported.
+
+status:
+  scope: >-
+    The three compared theorems cover the uniform logarithmic estimate,
+    attainment of the least winning order, the eventual strict bounds and
+    the diagonal limsup. Edges are unordered and loops are ignored. A
+    zero target admits an empty clique. The positive-order hypotheses
+    apply to the logarithmic estimate. No first diagonal order is
+    computed and no existence of an ordinary growth limit is assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI models via Codex"]
+      framework: "Codex"
+      tool_setup: >-
+        AI-assisted proof exploration and development, certificate
+        search, implementation of the Lean proofs, testing, drafting and
+        editing. Lean and exact arithmetic programs checked the results.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "not tracked separately"
+        hardware: "Local builds and remote model inference"
+      prompting_notes: "Seek a uniform theorem and verify the quantitative claims in Lean."
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: "Review of the original formal statements against the manuscript."
+      prompting_notes: "Identify mismatches between theorem statements and the claims in the paper."
+  notes: >-
+    Nikita Lebedev directed the research and reviewed the paper and the
+    public bound. AI tools contributed to the mathematical arguments,
+    the Lean implementation and the manuscript. An independent
+    AI-assisted check of an earlier draft supplied the degree-nine
+    polynomial. The search procedure is outside the proof. The checked
+    inequalities use explicit data in the Lean sources.
+
+fidelity:
+  divergences: >-
+    The proof uses 1,414 supports, whereas the article calculations use
+    12,236. The smaller table proves the uniform theorem and its diagonal
+    consequences. The two sharper unequal-order examples with coefficients
+    1.192 and 1.929 rely on the larger calculation and are outside the
+    compared statements. The other auxiliary examples are also omitted
+    from the Challenge.
+
+review:
+  status: self-assessed
+  reviewers: ["Claude Opus (AI, earlier version)"]
+  notes: >-
+    The author reviewed the public claims and references. An AI review
+    compared the original formal statements with the manuscript.
+    The present port is an author-side development. No external human
+    proof review or registry decision is claimed.
+
+alignment:
+  namespace: ThreeColourRamsey
+  statements:
+    - source: "Theorem 1.1"
+      lean: ThreeColourRamsey.uniform
+      module: Solution
+      status: proved
+      note: >-
+        R(a,b,c) is the infimum of winning orders. It is attained, and
+        one real constant bounds its natural logarithm simultaneously
+        for all positive triples, with no restriction on ratios.
+    - source: "Abstract and diagonal specialization of Theorem 1.1"
+      lean: ThreeColourRamsey.eventual
+      module: Solution
+      status: proved
+      note: >-
+        For every sufficiently large natural k, R(k,k,k) is less than
+        both 18.749742144^k and 18.75^k.
+    - source: "Theorem 1.1, diagonal upper limit"
+      lean: ThreeColourRamsey.root
+      module: Solution
+      status: proved
+      note: >-
+        The limsup of the k-th roots is at most exp(2.93118), which is
+        strictly below 18.749742144 and hence below 18.75. The same
+        three-colour graph and the same least order occur in all three results.
+
+acknowledgements: >-
+  The proof uses Lean and Mathlib. Section 1 of the paper and the
+  mathematical background in the Lean README credit the earlier
+  Ramsey arguments. The Palomar template informed the project layout.

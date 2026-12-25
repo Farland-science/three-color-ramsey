@@ -1,4 +1,8 @@
-import PageRegular
+module
+
+public import PageRegular
+
+@[expose] public section
 
 /-! The row-response ratio is exactly a perturbation of the Gram entry,
 up to a positive factor close to one on the retained rows. -/
@@ -77,7 +81,7 @@ theorem tilt_nn {v : V} (hv : P.Good v) (z : I → ℝ) (j : I)
   have hd := P.degree_pos hv.1 j
   have hp := P.degree_gt hv.1 j
   by_cases he : IsEdge P.χ (P.T.col j) v y
-  · have hb : P.bits j v y = 1 := if_pos he
+  · have hb : P.bits j v y = 1 := ite_eq_left he
     rw [tilt,centered,hb,show 1+z j*(1/P.degree v j-1) = 1-z j+z j/P.degree v j by ring]
     rcases hl with (hn|⟨hp',hz⟩)|hh
     · exact (positive_ratio hd (Or.inl hn) hu).le
@@ -87,7 +91,7 @@ theorem tilt_nn {v : V} (hv : P.Good v) (z : I → ℝ) (j : I)
       have hz := (neg_le_abs (z j)).trans (hh.le.trans hp.le)
       have hg := (le_div_iff₀ hd).mpr (show (-1:ℝ)*P.degree v j ≤ z j by linarith only [hz])
       linarith only [hg,hs]
-  · have hb : P.bits j v y = 0 := if_neg he
+  · have hb : P.bits j v y = 0 := ite_eq_right he
     rw [tilt,centered,hb,zero_div]
     linarith only [hu]
 
@@ -99,12 +103,12 @@ theorem tariff_eq (v : V) (z : I → ℝ) (j : I) :
   have he (y : V) : P.tilt v z j y ^ (1/P.h j) =
       P.bits j v y * A + (1-P.bits j v y) * B := by
     by_cases hp : IsEdge P.χ (P.T.col j) v y
-    · have hb : P.bits j v y = 1 := if_pos hp
+    · have hb : P.bits j v y = 1 := ite_eq_left hp
       rw [tilt,centered,hb,one_mul,sub_self,zero_mul,add_zero]
       unfold A
       congr 1
       ring
-    · have hb : P.bits j v y = 0 := if_neg hp
+    · have hb : P.bits j v y = 0 := ite_eq_right hp
       rw [tilt,centered,hb,zero_mul,zero_div,sub_zero,one_mul,zero_add]
       unfold B
       congr 1

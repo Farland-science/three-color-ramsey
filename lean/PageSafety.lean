@@ -1,5 +1,9 @@
-import PageChecker
-import PageAffine
+module
+
+public import PageChecker
+public import PageAffine
+
+@[expose] public section
 
 /-! Exhaustiveness of the dyadic subdivision. Both sides of a split
 include their common boundary. The discarded quadrant condition is

@@ -1,4 +1,8 @@
-import PageCore
+module
+
+public import PageCore
+
+@[expose] public section
 
 /-! Literal arithmetic data for the asymmetric three-column comparison. -/
 open Finset Real

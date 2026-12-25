@@ -1,4 +1,8 @@
-import PageThreshold
+module
+
+public import PageThreshold
+
+@[expose] public section
 
 /-! If the finite bound fails, a least-height counterexample attains a
 maximum over all column laws and shifts. Its restrictions then have the
@@ -79,8 +83,8 @@ theorem bounded (inp : Inputs) (fine : Fine T d τ n) (deny : Exclusion T d τ n
       height k Y = m → Allowed T.toTest χ L k X Y → Bounded T χ L d n k X Y from
     this _ k X Y rfl good
   intro m
-  induction m using Nat.strong_induction_on with
-  | h m ih =>
+  induction m using Nat.strongRecOn with
+  | ind m ih =>
     intro k X Y hm hg
     obtain ⟨ν,δ,hOk,hpeak⟩ := inp.maximum n (seed T χ d) (power T d n) X Y fine.hpos hg.Yne
     suffices merit n (seed T χ d) ν (power T d n) δ X ≤ ceiling T d n L k Y from
@@ -94,7 +98,7 @@ theorem bounded (inp : Inputs) (fine : Fine T d τ n) (deny : Exclusion T d τ n
       exact lt_irrefl _ hmpos
     have hsmall : (∏ j, δ j)^n ≤ 1 := pow_le_one₀
       (prod_nonneg fun j _ => (hOk.2 j).1)
-      (prod_le_one (fun j _ => (hOk.2 j).1) (fun j _ => (hOk.2 j).2))
+      (prod_le_one₀ (fun j _ => (hOk.2 j).1) (fun j _ => (hOk.2 j).2))
     have hmr : merit n (seed T χ d) ν (power T d n) δ X ≤
         rows n (matrix T χ d δ) ν (power T d n) X :=
       mul_le_of_le_one_left (rows_nn _ _ _ _ _) hsmall

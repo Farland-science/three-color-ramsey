@@ -1,4 +1,8 @@
-import PageWorld
+module
+
+public import PageWorld
+
+@[expose] public section
 
 /-! Normalize an arbitrary nonnegative tilt in one column. Restricting
 that column to a subset earns the power of the column cardinality ratio. -/
@@ -42,7 +46,7 @@ theorem peak_rows (ν' : I → Law V) (hs : ∀ l, Supported (ν' l) (P.Y l)) :
 theorem over_rows (f : V → ℝ) : P.μ.E f = ∑ i ∈ P.X, P.μ.w i * f i := by
   apply (sum_subset (subset_univ P.X) ?_).symm
   intro i _ hi
-  rw [P.distrib i,if_neg hi,zero_mul]
+  rw [P.distrib i,ite_eq_right hi,zero_mul]
 
 theorem transfer_all (transfer : TransferClaim) (f : I → V → ℝ)
     (hf : ∀ j y, 0 ≤ f j y) :
@@ -62,10 +66,10 @@ theorem response_single (j : I) (f : V → ℝ) :
   · rw [← hi,zero_mul,zero_mul]
   apply congrArg (fun z => P.μ.w i * z)
   rw [respon,response,prod_eq_single j]
-  · rw [show single j f j = f by funext y; exact if_pos rfl]
+  · rw [show single j f j = f by funext y; exact ite_eq_left rfl]
   · intro k _ hk
     have hu : dot (quotient P.M P.ν P.h i k) (single j f k) = 1 := by
-      simp only [dot,single,if_neg hk,mul_one]
+      simp only [dot,single,ite_eq_right hk,mul_one]
       exact P.q_total hi k
     rw [hu,max_eq_right zero_le_one,one_pow]
   · simp
@@ -73,9 +77,9 @@ theorem response_single (j : I) (f : V → ℝ) :
 theorem pay_single (j : I) (f : V → ℝ) :
     P.pay (single j f) = tariff (P.ν j) (P.h j) P.n f := by
   rw [pay,costProduct,prod_eq_single j]
-  · rw [show single j f j = f by funext y; exact if_pos rfl]
+  · rw [show single j f j = f by funext y; exact ite_eq_left rfl]
   · intro k _ hk
-    simp only [tariff,single,if_neg hk,Real.one_rpow,Law.const]
+    simp only [tariff,single,ite_eq_right hk,Real.one_rpow,Law.const]
   · simp
 
 theorem mark_cost (j : I) (S : Finset V) :
@@ -99,7 +103,7 @@ theorem stationary (transfer : TransferClaim) (j : I) :
       by_cases hk : k = j
       · subst k
         simp only [Y,Function.update_self] at hy
-        exact Or.inr (by simp only [f,single,if_true,mark,if_neg hy])
+        exact Or.inr (by simp only [f,single,ite_true,mark,ite_eq_right hy])
       · simp only [Y,Function.update_of_ne hk] at hy
         exact Or.inl (P.cert.supp k y hy)
     have hu := transfer P.n P.M P.h P.X P.X Y P.μ P.ν f _ P.cert.npos P.cert.hpos

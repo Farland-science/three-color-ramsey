@@ -1,200 +1,145 @@
-#!/usr/bin/env python3
-"""Compile the complete source in an empty directory, then replay every local declaration.
-
-The verifier uses an existing Lean toolchain and prebuilt pinned Mathlib. It
-does not install packages, download artifacts or evaluate a numerical script.
-"""
+"""Build the Ramsey proof, check its axiom dependencies and run sandboxed Comparator."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 
-
-BASE = Path(__file__).resolve().parent
-PIN = 'f897ebcf72cd16f89ab4577d0c826cd14afaafc7'
-VERSION = '4.24.0'
-FLAGS = ['-j1', '-DElab.async=false', '-M4500']
-BLOCKED = re.compile(
-    r'\b(?:axiom|sorry|admit|unsafe|partial|sorryAx|native_decide|implemented_by)\b'
-    r'|decide\s+\+native|^\s*#(?:eval|run|reduce)\b'
-    r'|\bset_option (?!max(?:Heartbeats|RecDepth) [1-9][0-9]* in$)',
-    flags=re.MULTILINE,
-)
-FAILURE = re.compile(
-    r'warning:|error(?:\([^)]+\))?:|sorryAx|uncaught exception|panic|stack overflow|excluded',
-    flags=re.IGNORECASE,
-)
+HERE = Path(__file__).resolve().parent
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+CLAIMS = ["ThreeColourRamsey." + n for n in ("uniform", "eventual", "root")]
+TOOLS = {"nanoda": "nanoda_bin", "con-ron": "con-ron"}
+KERNELS = {"Lean default", *TOOLS}
+STAGES = ("resolve_dependencies", "build_challenge", "build_solution",
+          "export_challenge", "export_solution", "compare_statements", "check_axioms")
 
 
-def require(condition: bool, message: str) -> None:
-    if not condition:
-        raise RuntimeError(message)
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
 
 
-def digest(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open('rb') as f:
-        for chunk in iter(lambda: f.read(2**20), b''):
-            h.update(chunk)
-    return h.hexdigest()
+def command(*args, capture=False):
+    return subprocess.run(args, cwd=HERE, check=True, text=True,
+                          stdout=subprocess.PIPE if capture else None).stdout
 
 
-def git(repo: Path, *args: str) -> str:
-    return subprocess.check_output(
-        ['git', '--no-optional-locks', '-C', str(repo), *args], text=True
-    ).strip()
+def inputs():
+    files = [*HERE.glob("*.lean"), *(HERE / n for n in (
+        "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+        "comparator.json", "endpoints.txt"))]
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
 
 
-class Project:
-    def __init__(self, lean: Path, ml: Path):
-        self.lean = lean.resolve()
-        self.ml = ml.resolve()
-        require(self.lean.is_file() and self.ml.is_dir(), 'Missing local Lean or Mathlib')
-        require((BASE / 'lean-toolchain').read_text().strip() == f'leanprover/lean4:v{VERSION}',
-                'Unexpected toolchain pin')
-        self.version = subprocess.check_output([str(self.lean), '--version'], text=True,
-                                               cwd=BASE).strip()
-        require(f'version {VERSION},' in self.version, 'Unexpected Lean version')
-        meta = json.loads((BASE / 'modules.json').read_text())
-        self.order = meta['order']
-        self.targets = meta['targets']
-        require(meta['questions'] == ['AffineStatement'] and self.order[0] == 'AffineStatement',
-                'Statements must precede proofs')
-        require(sorted(self.order) == sorted(p.stem for p in BASE.glob('*.lean')
-                                              if p.name != 'Replay.lean'), 'Source inventory differs')
-        require(len(set(self.order)) == len(self.order), 'Duplicate module')
-        require(list(self.targets) == (BASE / 'endpoints.txt').read_text().splitlines(),
-                'Endpoint inventory differs')
-        self.paths: list[Path] = []
-        self.revisions: dict[str, str] = {}
-        for dep in json.loads((BASE / 'lake-manifest.json').read_text())['packages']:
-            name = dep['name']
-            path = self.ml if name == 'mathlib' else self.ml / '.lake/packages' / name
-            if not path.is_dir():
-                path = self.ml.parent / name
-            require(git(path, 'rev-parse', 'HEAD') == dep['rev'], f'Wrong revision for {name}')
-            require(not git(path, 'status', '--porcelain', '--untracked-files=no'),
-                    f'Modified dependency {name}')
-            self.revisions[name] = dep['rev']
-            lib = path / '.lake/build/lib/lean'
-            if lib.is_dir():
-                self.paths.append(lib)
-        require(self.revisions.get('mathlib') == PIN, 'Broken Mathlib pin')
-        files = [name + '.lean' for name in self.order] + [
-            'Replay.lean', 'check.py', 'lakefile.toml', 'lean-toolchain',
-            'lake-manifest.json', 'modules.json', 'endpoints.txt',
-        ]
-        self.snapshot = {name: digest(BASE / name) for name in files}
-        deps = set()
-        done = set()
-        self.imports = {}
-        for name in self.order:
-            require(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', name), 'Invalid module name')
-            text = (BASE / (name + '.lean')).read_text()
-            require(not BLOCKED.search(text), f'Unexpected declaration or option in {name}')
-            imports = re.findall(r'^import (\S+)$', text, re.MULTILINE)
-            self.imports[name] = imports
-            for dep in imports:
-                if dep.startswith('Mathlib.'):
-                    deps.add(dep)
-                else:
-                    require(dep in done, f'Unexpected dependency {dep} in {name}')
-            done.add(name)
-        require(sorted(deps) == meta['dependencies'], 'Direct dependency set differs')
-        self.external = {
-            name: self.ml / '.lake/build/lib/lean' / (name.replace('.', '/') + '.olean')
-            for name in sorted(deps)
-        }
-        self.before = {name: digest(path) for name, path in self.external.items()}
-
-    def environment(self, work: Path, local: bool) -> dict[str, str]:
-        libs = [work, *self.paths] if local else self.paths
-        return {
-            'LEAN_NUM_THREADS': '1',
-            'TMPDIR': str(work),
-            'LEAN_PATH': os.pathsep.join(map(str, libs)),
-            'PATH': str(self.lean.parent) + os.pathsep + os.environ.get('PATH', ''),
-            'HOME': str(Path.home()),
-            'LC_ALL': 'C',
-        }
-
-    def run(self, work: Path, local: bool, *argv: str | Path) -> str:
-        run = subprocess.run([str(self.lean), *FLAGS, *map(str, argv)],
-                             env=self.environment(work, local), cwd=BASE, text=True,
-                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=21600)
-        require(run.returncode == 0 and not FAILURE.search(run.stdout),
-                run.stdout[-8000:] or 'Lean terminated unexpectedly')
-        return run.stdout
-
-    def compile(self, work: Path) -> dict[str, str]:
-        require(not any(work.iterdir()), 'Need an empty object directory')
-        objects = {}
-        for name in self.order:
-            obj = work / (name + '.olean')
-            self.run(work, True, '-o', obj, name + '.lean')
-            objects[name] = digest(obj)
-            print('Built', name, flush=True)
-        return objects
-
-    def replay_inputs(self, work: Path) -> list[str | Path]:
-        deps = work / 'deps.txt'
-        deps.write_text('\n'.join(self.before) + '\n')
-        return ['--run', 'Replay.lean', deps, work, 'endpoints.txt', work / 'names.tsv']
-
-    def receipt(self, work: Path, objects: dict[str, str], result: str) -> dict:
-        require(not FAILURE.search(result), result[-8000:])
-        for name, target in self.targets.items():
-            require(f'{name} matches {target}' in result.splitlines(), f'Type mismatch for {name}')
-        require(result.rstrip().endswith(f'PASS {len(self.targets)} endpoints'), 'Kernel replay failed')
-        counts = [tuple(map(int, row)) for row in
-                  re.findall(r'objects (\d+) declarations (\d+) skipped (\d+)', result)]
-        replayed = re.findall(r'^Replayed (\S+) (\d+)$', result, re.MULTILINE)
-        require([n for n, _ in replayed] == self.order, 'Replayed module list differs')
-        inventory = (work / 'names.tsv').read_text().splitlines()
-        require(len(counts) == 2 and sum(x[0] for x in counts) == len(self.order)
-                and sum(x[1] for x in counts) == len(inventory) and all(x[2] == 0 for x in counts),
-                'Incomplete declaration inventory')
-        require(sum(int(c) for _, c in replayed) == len(inventory), 'Declaration count differs')
-        for col in (1, 2):
-            require(len(set(row.split('\t')[col] for row in inventory)) == len(inventory),
-                    'Duplicate replayed declaration')
-        require(self.snapshot == {n: digest(BASE / n) for n in self.snapshot}, 'Sources changed')
-        require(self.before == {n: digest(p) for n, p in self.external.items()}, 'Imports changed')
-        require(objects == {n: digest(work / (n + '.olean')) for n in self.order}, 'Objects changed')
-        return dict(lean=self.version, flags=FLAGS, packages=self.revisions, sources=self.snapshot,
-                    dependencies=self.before, objects=objects, declarations=len(inventory),
-                    skipped=0, endpoints=self.targets, replay=result.splitlines())
+def configuration():
+    cfg = json.loads((HERE / "comparator.json").read_text())
+    require(cfg == {"challenge_module": "Challenge", "solution_module": "Solution",
+                    "theorem_names": CLAIMS, "definition_names": [],
+                    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]},
+            "Unexpected comparison targets or options")
+    return cfg
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--mathlib', type=Path, default=BASE / '.lake/packages/mathlib')
-    parser.add_argument('--lean', type=Path, default=Path.home() /
-                        '.elan/toolchains/leanprover--lean4---v4.24.0/bin/lean')
-    parser.add_argument('--output', type=Path, help='Optional new JSON receipt in this directory')
+def proof_modules():
+    return sorted(p.stem for p in HERE.glob("*.lean") if p.stem != "Challenge")
+
+
+def dependencies():
+    roots = set()
+    for path in HERE.glob("*.lean"):
+        roots.update(re.findall(r"^(?:public )?import (Mathlib\.[\w.]+)$",
+                                path.read_text(), flags=re.M))
+    return sorted(roots)
+
+
+def parse_axioms(text):
+    names = (HERE / "endpoints.txt").read_text().splitlines() + CLAIMS
+    hits = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+    require(len(hits) == len(names) == 10 and {n for n, _ in hits} == set(names),
+            "Incomplete axiom audit")
+    result = {n: sorted(x.strip() for x in s.split(",")) for n, s in hits}
+    require(all(set(xs) <= AXIOMS for xs in result.values()), "Unexpected axiom")
+    return result
+
+
+def check_report(raw):
+    require(raw["sandboxed"] is True and raw["judgement"] == "accepted",
+            "Comparator did not accept the proof in its sandbox")
+    report = raw["report"]
+    cfg = report["config"]
+    for name, value in configuration().items():
+        require(cfg[name] == value, f"Unexpected Comparator field {name}")
+    for key in STAGES:
+        require(report[key]["judgement"] == "success", f"Failed step {key}")
+    kernels = report["kernel_reports"]
+    require(set(kernels) == KERNELS, "Missing or extra kernel")
+    for name, obj in kernels.items():
+        require(obj["judgement"] == "success", f"Kernel failure in {name}")
+    return {name: kernels[name]["judgement"] for name in sorted(kernels)}
+
+
+def compare(tmp):
+    cfg = configuration()
+    prefix = Path(command("lean", "--print-prefix", capture=True).strip())
+    cfg["external_kernels"] = {key: [str(prefix / "bin" / exe)]
+                               for key, exe in TOOLS.items()}
+    path = tmp / "kernels.json"
+    path.write_text(json.dumps(cfg))
+    proc = subprocess.run(["lake", "comparator", "--config", path, "--json"],
+                          cwd=HERE, text=True, stdout=subprocess.PIPE)
+    if proc.returncode:
+        print(proc.stdout, file=sys.stderr)
+        proc.check_returncode()
+    return check_report(json.loads(proc.stdout))
+
+
+def check_replay(text):
+    modules = [line.removeprefix("replaying ") for line in text.splitlines()
+               if line.startswith("replaying ")]
+    require(sorted(modules) == proof_modules(), "Incomplete module replay")
+    return len(modules)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cached", action="store_true",
+                        help="Use the existing Mathlib cache instead of fetching it.")
+    parser.add_argument("--replay-modules", action="store_true",
+                        help="Also replay each proof module with leanchecker.")
     args = parser.parse_args()
-    if args.output:
-        out = args.output.resolve()
-        require(out.parent == BASE and out.suffix == '.json' and not out.exists() and
-                out.name not in {'modules.json', 'lake-manifest.json', 'receipt.json'},
-                'Choose a new receipt name in the proof directory')
-    project = Project(args.lean, args.mathlib)
-    print(project.version, flush=True)
-    with tempfile.TemporaryDirectory(prefix='.replay-', dir=BASE) as folder:
-        work = Path(folder)
-        objects = project.compile(work)
-        result = project.run(work, False, *project.replay_inputs(work))
-        receipt = project.receipt(work, objects, result)
-        print(result, end='', flush=True)
-        if args.output:
-            out.write_text(json.dumps(receipt, indent=2) + '\n')
+    require(sys.version_info >= (3, 10), "Use Python 3.10 or newer")
+    require(shutil.which("bwrap"), "Linux with bubblewrap is required")
+    before = inputs()
+    configuration()
+    version = command("lean", "--version", capture=True).strip()
+    require("version 4.37.1," in version, "Expected Lean 4.37.1")
+    print(version, flush=True)
+    if not args.cached:
+        command("lake", "exe", "cache", "get", *dependencies())
+    command("lake", "--wfail", "build", "Solution")
+    command("lake", "build", "Challenge")
+    with tempfile.TemporaryDirectory() as dirname:
+        tmp = Path(dirname)
+        names = (HERE / "endpoints.txt").read_text().splitlines() + CLAIMS
+        audit = tmp / "Inspect.lean"
+        audit.write_text("import Solution\n" + "".join(f"#print axioms {n}\n" for n in names))
+        found = parse_axioms(command("lake", "env", "lean", audit, capture=True))
+        print(f"Standard axiom check passed for {len(found)} theorems.", flush=True)
+        print("Comparing statements and checking the proof in three kernels.", flush=True)
+        print(json.dumps(compare(tmp), sort_keys=True), flush=True)
+        if args.replay_modules:
+            text = command("lake", "env", "leanchecker", "--verbose",
+                           *proof_modules(), capture=True)
+            print(f"Additional replay passed for {check_replay(text)} modules.")
+    require(inputs() == before, "Proof inputs changed during verification")
+    print("PASS")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

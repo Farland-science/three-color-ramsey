@@ -1,4 +1,8 @@
-import PageTests
+module
+
+public import PageTests
+
+@[expose] public section
 
 open Real Finset
 noncomputable section

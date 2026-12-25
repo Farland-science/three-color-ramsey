@@ -1,4 +1,8 @@
-import AffTile19
+module
+
+public import AffTile19
+
+@[expose] public section
 
 namespace Page.Affine.Box
 

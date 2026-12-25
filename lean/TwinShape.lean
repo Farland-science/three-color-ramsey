@@ -1,5 +1,9 @@
-import TwinGeometry
-import TwinTangent
+module
+
+public import TwinGeometry
+public import TwinTangent
+
+@[expose] public section
 
 /-! Pass from checked half-squares to the three requested two-variable
 comparisons by symmetry, preserving the exact coefficient table. -/
@@ -54,7 +58,7 @@ theorem everywhere {i : Fin 6} (ok : Valid i) (x y : ℝ) (hx : |x| ≤ 512) (hy
   have ht := (params i).2.2.2.2.2.2.1
   have hg : y+(polys i).tilt*x ≤ x+(polys i).tilt*y := by
     linarith only [mul_nonneg (sub_nonneg.mpr ht) (sub_nonneg.mpr h)]
-  exact ⟨h₁.trans (add_le_add_right (Real.exp_le_exp.mpr hg) _),h₂⟩
+  exact ⟨h₁.trans (add_le_add_left (Real.exp_le_exp.mpr hg) _),h₂⟩
 
 theorem shape_of {i : Fin 6} (ok : Valid i) : Shape (polys i) := by
   obtain ⟨_,_,_,hc,hg,ht,hu,hb,hv⟩ := params i

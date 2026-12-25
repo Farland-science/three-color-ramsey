@@ -1,8 +1,12 @@
-import PageColumn
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.Convex.Jensen
+module
+
+public import PageColumn
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.Convex.Jensen
+
+@[expose] public section
 
 /-! Variational concentration for one column. The row coefficients may be signed.
 We differentiate only the tariff, using the supporting line of the positive-part
@@ -19,7 +23,7 @@ variable {V : Type} [Fintype V] {μ ν : Law V} {Y : Finset V} {d : V → V → 
 private theorem deviation_tangent (n : ℕ) (x : ℝ) :
     1 + n * (x - 1) ≤ (max 0 x)^n := by
   have hx : 0 ≤ max 0 x := le_max_left _ _
-  exact le_trans (add_le_add_left (mul_le_mul_of_nonneg_left
+  exact le_trans (add_le_add_right (mul_le_mul_of_nonneg_left
     (sub_le_sub_right (le_max_right 0 x) 1) (Nat.cast_nonneg n)) 1)
     (one_add_mul_sub_le_pow (by linarith only [hx]) n)
 
@@ -113,11 +117,12 @@ theorem one_le_E_tweak (ν : Law V) (h : ℝ) : 1 ≤ ν.E (tweak ν h) := by
   calc
     1 = (∑ y, ν.w y)^2 := by rw [ν.total, one_pow]
     _ ≤ _ := by
-      refine sum_sq_le_sum_mul_sum_of_sq_eq_mul univ
+      refine sum_sq_le_sum_mul_sum_of_sq_le_mul univ
         (f := fun y => (ν.w y)^h) (g := fun y => ν.w y * (ν.w y)^(1-h))
         (fun y _ => Real.rpow_nonneg (ν.nonneg y) _)
         (fun y _ => mul_nonneg (ν.nonneg y) (Real.rpow_nonneg (ν.nonneg y) _)) ?_
       intro y _
+      apply le_of_eq
       rcases (ν.nonneg y).eq_or_lt with hz | hp
       · simp [← hz]
       rw [mul_left_comm, ← Real.rpow_add hp, add_sub_cancel, Real.rpow_one, sq]
@@ -165,14 +170,14 @@ The linear branch handles the far negative tail, including negative row ratios. 
 theorem deviation_deficit (hn : 2 ≤ n) {τ : ℝ} (hτ : 0 < τ) (z : ℝ) :
     1 + n * (z - 1) + deviationCost τ * pin (τ < n * |z - 1|) ≤ (max 0 z)^n := by
   by_cases hb : τ < n * |z - 1|
-  · rw [pin, if_pos hb, mul_one]
+  · rw [pin, ite_eq_left hb, mul_one]
     have hb' : τ < |(n : ℝ) * (z - 1)| := by
       rwa [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
     have hg := deviation_gap hτ hb' (deviation_half hn z)
     rw [← Real.rpow_mul_natCast (le_max_left 0 z),
       show (n : ℝ)/2 * (↑(2 : ℕ) : ℝ) = n by norm_num, Real.rpow_natCast] at hg
     exact hg
-  · rw [pin, if_neg hb, mul_zero, add_zero]
+  · rw [pin, ite_eq_right hb, mul_zero, add_zero]
     exact deviation_tangent n z
 
 /-- Quantitative bound for any nonnegative test, before invoking the moment law. -/
@@ -195,7 +200,7 @@ theorem Stationary.tweak_deviation (st : Stationary μ ν Y d h η n) (hn : 2 �
     mul_nonneg (sum_nonneg fun i _ => Real.rpow_nonneg (ν.nonneg i) _)
       (Real.rpow_nonneg (ν.nonneg y) _)
   refine le_trans ?_ (st.deviation_bound hn hh hτ _ hf)
-  exact add_le_add_right (le_add_of_nonneg_right
+  exact add_le_add_left (le_add_of_nonneg_right
     (mul_nonneg (Nat.cast_nonneg n) (sub_nonneg.mpr (one_le_E_tweak ν h)))) _
 
 /-- Uniform concentration without a parity restriction on the exponent. -/

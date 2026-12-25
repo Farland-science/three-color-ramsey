@@ -1,5 +1,9 @@
-import AffineGrades
-import PageTwin
+module
+
+public import AffineGrades
+public import PageTwin
+
+@[expose] public section
 
 /-! A common comparison with a configurable signed buffer, including
 one active column with no buffer or restriction on the column weight. -/

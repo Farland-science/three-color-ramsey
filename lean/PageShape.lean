@@ -1,4 +1,8 @@
-import PageEngine
+module
+
+public import PageEngine
+
+@[expose] public section
 
 /-! The entropy charge has a supporting line of nonpositive slope at
 each admissible density. Two fixed shifts control both tails of a row law. -/

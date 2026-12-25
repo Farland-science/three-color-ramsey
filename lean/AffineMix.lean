@@ -1,4 +1,8 @@
-import AffineRaw
+module
+
+public import AffineRaw
+
+@[expose] public section
 
 /-! Interpret an accepted integer comparison at its exact product scale. -/
 

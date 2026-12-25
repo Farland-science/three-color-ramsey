@@ -1,4 +1,8 @@
-import AffQuad
+module
+
+public import AffQuad
+
+@[expose] public section
 
 /-! Each of the three exponential terms contributes either a uniform
 lower bound or a scaled tangent on the current square. -/

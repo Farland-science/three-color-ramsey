@@ -1,4 +1,8 @@
-import PageExp
+module
+
+public import PageExp
+
+@[expose] public section
 
 /-! Exact rational operations for the interval certificates. There is
 no reduction by gcd. The checker needs only integer arithmetic and the

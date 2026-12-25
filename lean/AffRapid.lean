@@ -1,4 +1,8 @@
-import AffQuad
+module
+
+public import AffQuad
+
+@[expose] public section
 
 namespace Page.Affine.Rapid
 open Page.Affine.Box

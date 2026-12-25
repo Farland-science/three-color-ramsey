@@ -1,4 +1,8 @@
-import PageQuad
+module
+
+public import PageQuad
+
+@[expose] public section
 
 /-! Homogeneous translation of a bivariate polynomial on a dyadic
 box. This identity is polynomial, with arbitrary real coordinates. -/

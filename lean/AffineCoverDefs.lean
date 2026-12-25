@@ -1,4 +1,8 @@
-import PageTerms
+module
+
+public import PageTerms
+
+@[expose] public section
 open Finset Real Profile Filter
 noncomputable section
 namespace Page

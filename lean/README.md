@@ -35,17 +35,43 @@ The [proof guide](ProofGuide.md) explains the comparison and simultaneous induct
 
 All witness data are included in the Lean source. The proof uses no external numerical oracle or previously proved quantitative Ramsey bound.
 
+## Checking the statements
+
+[Challenge.lean](Challenge.lean) gives the definitions and all three target statements using only Mathlib. The quantifier over the additive constant precedes the three target sizes. The graph is complete and undirected, the colors are labeled and a clique is a finite set of vertices. A zero target permits the empty set. The logarithmic estimate requires positive orders. The diagonal is the specialization with all three orders equal.
+
+[Solution.lean](Solution.lean) proves those statements from [AffineMain.lean](AffineMain.lean). The identification of equal target sizes with the diagonal definition is [equal_orders](AffineOrders.lean). The same two definitions occur verbatim in both entry points. The three placeholders in the Challenge are intentional. The Solution has no import of the Challenge, and no placeholder is used in the proof. No definition is left for the solution to choose.
+
+| Comparator target | Statement in the paper | Lean proof used |
+|---|---|---|
+| ThreeColourRamsey.uniform | Theorem 1.1 and existence of the least winning order | Page.Affine.three_orders |
+| ThreeColourRamsey.eventual | Both eventual strict power bounds, including the abstract | Page.Affine.ramsey |
+| ThreeColourRamsey.root | The upper limit of the k-th roots and the strict numerical inequalities | Page.Affine.root |
+
+The stronger asymmetric examples with coefficients 1.192 and 1.929 use the larger article computation. None of the four asymmetric examples is a separate Comparator target. See the [comparison of the two tables](../README.md#verification).
+
 ## Reproducing the verification
 
-Use Python 3.10 or newer, Git, Lean 4.24.0 and prebuilt Mathlib at revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 with its [pinned dependencies](lake-manifest.json). Run the command from this directory.
+Use a Linux host with Git, Python 3.10 or newer, bubblewrap with user namespaces, and the [pinned Lean toolchain](lean-toolchain). The [Lake manifest](lake-manifest.json) fixes Mathlib and all transitive dependencies. From the directory containing this README, run
 
-    python3 -B check.py --lean /absolute/path/to/lean --mathlib /absolute/path/to/mathlib --output local-receipt.json
+~~~sh
+python3 -B check.py
+~~~
 
-The [checker](check.py) verifies the revisions, compiles each module in [dependency order](modules.json) into a new empty directory and runs a separate [replay through the Lean kernel](Replay.lean). It uses only local dependencies. A full verification can take several hours. The reference build uses one thread and divides the largest arithmetic checks into separate modules.
+This downloads the required Mathlib cache, builds the proof with warnings treated as errors and builds the statement file separately. The three expected placeholder warnings come from the statement file alone. The [script](check.py) inspects the axioms of the seven original results and the three comparison targets. It invokes sandboxed Lake Comparator using the [public configuration](comparator.json) and a temporary copy that also runs the toolchain's NanoDa and con-ron kernels. It requires all three kernels, including Lean's, to accept the proof. The only permitted axioms are propext, Classical.choice and Quot.sound.
 
-The replay imports only the listed external Mathlib dependencies. It inserts the independent statements before the proofs and replays every local declaration into the same evolving kernel environment. It rejects axioms, incomplete declarations, unsafe code and duplicate names. It checks exact theorem types against the separately defined propositions and inspects the axiom dependencies of all seven endpoints and key intermediate results. The trusted inputs include the Lean compiler and kernel, the pinned prebuilt dependencies and the host environment.
+For a second check of every local proof module, including helper lemmas outside the three statements, run
 
-The reference verification covered 161 source modules and 24,455 declarations with zero skipped. The original modular build reused previously checked compilations with matching source, object and direct import digests, then replayed every local declaration. Its build labels include these reused objects. The supplied checker instead starts with an empty directory and recompiles every local source. The only reported axioms at the endpoints are propext, Classical.choice and Quot.sound. See [proof-output.txt](proof-output.txt), [receipt.json](receipt.json) and [SHA256SUMS](SHA256SUMS).
+~~~sh
+python3 -B check.py --cached --replay-modules
+~~~
+
+This command assumes the dependencies are already available. It repeats Comparator, then uses Lean’s module checker to replay all 161 mathematical modules and the Solution module. The statement-only Challenge is excluded from that replay.
+
+The [local record](receipt.json) summarizes the run and identifies its proof inputs. Its integrity can be checked with the [repository verifier](../verify.py). A local run cannot confer a registry identifier or independent authorship review.
+
+## Project layout
+
+The project directory is `lean`. It contains the comparison targets, [configuration](comparator.json) and [formalization metadata](formalization.yaml). The [CC BY 4.0 license](../LICENSE) applies to this snapshot. The [original Lean 4.24.0 proof](https://github.com/Farland-science/three-color-ramsey/tree/14e2e58d7da575c55e327aeb27f26e245f74dd4c/lean) and its original replay record remain at the article revision.
 
 ## Mathematical background
 

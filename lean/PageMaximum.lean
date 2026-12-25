@@ -1,5 +1,9 @@
-import PageVariational
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import PageVariational
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 
 /-! Attainment of the shifted merit and the column power-sum estimate in (7). -/
 
@@ -27,10 +31,10 @@ private def maximumSet [Fintype V] (Y : I → Finset V) : Set (maximumSpace I V)
 private theorem maximum_compact [Fintype V] (Y : I → Finset V) :
     IsCompact (maximumSet Y) := by
   refine isCompact_Icc.inter_right (IsClosed.inter ?_ ?_)
-  · simp only [Set.setOf_forall]
+  · simp only [Set.ofPred_forall]
     exact isClosed_iInter fun j => isClosed_eq
-      (continuous_finset_sum _ fun y _ => maximum_weight_continuous j y) continuous_const
-  · simp only [Set.setOf_forall]
+      (continuous_finsetSum _ fun y _ => maximum_weight_continuous j y) continuous_const
+  · simp only [Set.ofPred_forall]
     exact isClosed_iInter fun j => isClosed_iInter fun y => isClosed_iInter fun _ =>
       isClosed_eq (maximum_weight_continuous j y) continuous_const
 
@@ -50,9 +54,9 @@ private theorem maximum_continuous [Fintype I] [Fintype V] (n : ℕ) (B : I → 
     (h : I → ℝ) (X : Finset V) (hh : ∀ j, 0 < h j) :
     Continuous (maximumMerit n B h X) := by
   unfold maximumMerit
-  refine Continuous.mul ((continuous_finset_prod _ fun j _ => maximum_shift_continuous j).pow n) ?_
-  refine continuous_finset_sum _ fun i _ => continuous_finset_prod _ fun j _ => ?_
-  refine (continuous_const.max (continuous_finset_sum _ fun y _ => ?_)).pow n
+  refine Continuous.mul ((continuous_finsetProd _ fun j _ => maximum_shift_continuous j).pow n) ?_
+  refine continuous_finsetSum _ fun i _ => continuous_finsetProd _ fun j _ => ?_
+  refine (continuous_const.max (continuous_finsetSum _ fun y _ => ?_)).pow n
   exact ((Real.continuous_rpow_const (hh j).le).comp (maximum_weight_continuous j y)).mul
     (continuous_const.sub (maximum_shift_continuous j))
 
@@ -64,7 +68,7 @@ theorem maximum : MaxClaim := by
       ⟨fun y => if y = a j then 1 else 0, fun _ => ite_nonneg zero_le_one le_rfl, by simp⟩
     refine ⟨_, maximum_mem (ν := ν₀) (δ := 0) ⟨?_, fun _ => ⟨le_rfl, zero_le_one⟩⟩⟩
     intro j y hy
-    exact if_neg (show y ≠ a j from fun e => hy (e.symm ▸ ha j))
+    exact ite_eq_right (show y ≠ a j from fun e => hy (e.symm ▸ ha j))
   obtain ⟨p, hp, hmax⟩ := (maximum_compact Y).exists_isMaxOn hne
     (maximum_continuous n B h X hh).continuousOn
   let ν : I → Law V := fun j => ⟨p.1 j, hp.1.1.1 j, hp.2.1 j⟩

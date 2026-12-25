@@ -1,4 +1,8 @@
-import PageColumn
+module
+
+public import PageColumn
+
+@[expose] public section
 
 /-!
 # Uniform normalization of the one-column test
@@ -31,14 +35,14 @@ private theorem moment_dyadic (ν : Law V) (F : V → ℝ) (hv : (univ : Finset 
   have step (t : ℝ) (ht : 1 ≤ t) :
       ν.E (fun i => min (F i) (2 * t)) ≤ ν.E (fun i => min (F i) t) + t * (1 / t^2) := by
     have ht0 : 0 ≤ t := by linarith
-    refine le_trans ?_ (add_le_add_left (mul_le_mul_of_nonneg_left (tail t ht) ht0) _)
+    refine le_trans ?_ (add_le_add_right (mul_le_mul_of_nonneg_left (tail t ht) ht0) _)
     rw [Law.E, Law.E, mass, sum_filter, mul_sum, ← sum_add_distrib]
     refine sum_le_sum fun i _ => ?_
     by_cases hi : t < F i
-    · rw [if_pos hi, min_eq_right hi.le]
+    · rw [ite_eq_left hi, min_eq_right hi.le]
       have hi' := mul_le_mul_of_nonneg_left (min_le_right (F i) (2*t)) (ν.nonneg i)
       linarith only [hi']
-    · rw [if_neg hi, mul_zero, add_zero, min_eq_left (le_of_not_gt hi)]
+    · rw [ite_eq_right hi, mul_zero, add_zero, min_eq_left (le_of_not_gt hi)]
       exact mul_le_mul_of_nonneg_left (min_le_left _ _) (ν.nonneg i)
   have cap (k : ℕ) : ν.E (fun i => min (F i) (2^k)) ≤ 3 - 2 / 2^k := by
     induction k with
@@ -50,7 +54,7 @@ private theorem moment_dyadic (ν : Law V) (F : V → ℝ) (hv : (univ : Finset 
     | succ k ih =>
       rw [pow_succ']
       refine (step _ (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2))).trans ?_
-      refine (add_le_add_right ih _).trans (le_of_eq ?_)
+      refine (add_le_add_left ih _).trans (le_of_eq ?_)
       have hpos : 0 < (2:ℝ)^k := by positivity
       field_simp
       ring

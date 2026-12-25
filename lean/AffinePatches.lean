@@ -1,4 +1,8 @@
-import AffineTop
+module
+
+public import AffineTop
+
+@[expose] public section
 
 /-!
 Coverage for the ordered three-colour region, adapting the midpoint
@@ -10,7 +14,7 @@ noncomputable section
 namespace Page.Affine
 namespace L10
 
-private abbrev Vertex := Col → ℚ
+abbrev Vertex := Col → ℚ
 
 private def Covers (x y z : Vertex) : Prop :=
   ∀ (p : Rates) (a b c : ℝ), 0 ≤ a → 0 ≤ b → 0 ≤ c → a + b + c = 1 →

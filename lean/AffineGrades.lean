@@ -1,4 +1,8 @@
-import PageColumn
+module
+
+public import PageColumn
+
+@[expose] public section
 open Finset Real Profile Filter
 noncomputable section
 namespace Page

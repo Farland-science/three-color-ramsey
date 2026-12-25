@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Kernel-computable exponential lower bounds. The input is a signed
 integer in units of 10⁻¹⁶. The output is a natural number in units of
@@ -25,7 +29,6 @@ private theorem seed_le (x : ℤ) :
     have h₂ := Nat.cast_le (α:=ℝ) |>.mpr h₁
     change ((expSeed x * 2^40 : ℕ) : ℝ) ≤ _ at h₂
     have h₃ := congrArg (fun z : ℤ => (z:ℝ)) (Int.toNat_of_nonneg h)
-    dsimp only at h₃
     rw [Int.cast_natCast] at h₃
     rw [Nat.cast_mul,Nat.cast_mul,h₃] at h₂
     push_cast at h₂

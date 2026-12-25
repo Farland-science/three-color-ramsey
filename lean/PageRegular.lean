@@ -1,4 +1,8 @@
-import PageShifts
+module
+
+public import PageShifts
+
+@[expose] public section
 
 /-! A common set of good rows from the normalization and the shift
 variation. All sums retain the original weights on that set. -/
@@ -112,9 +116,9 @@ private theorem penalty_bad {i : V} (hi : 0 < P.μ.w i) (he : ¬ P.Good i) :
   rw [penalty]
   by_cases hl : P.n*|P.error i j| ≤ P.τ
   · have hd : P.τ < |P.u j i-1| := lt_of_not_ge (fun h => hj ⟨hl,h⟩)
-    rw [show pin (P.τ < |P.u j i-1|) = 1 from if_pos hd]
+    rw [show pin (P.τ < |P.u j i-1|) = 1 from ite_eq_left hd]
     exact le_add_of_nonneg_left (pin_nonnegative _)
-  · rw [show pin (P.τ < P.n*|P.error i j|) = 1 from if_pos (lt_of_not_ge hl)]
+  · rw [show pin (P.τ < P.n*|P.error i j|) = 1 from ite_eq_left (lt_of_not_ge hl)]
     exact le_add_of_nonneg_right (pin_nonnegative _)
 
 theorem regular (transfer : TransferClaim) :
@@ -132,10 +136,10 @@ theorem regular (transfer : TransferClaim) :
     apply sum_le_sum
     intro i _
     by_cases hi : P.Good i
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       exact le_add_of_nonneg_right (mul_nonneg (P.μ.nonneg i)
         (sum_nonneg (fun j _ => P.penalty_nn i j)))
-    rw [if_neg hi,zero_add]
+    rw [ite_eq_right hi,zero_add]
     rcases (P.μ.nonneg i).eq_or_lt with hz|hl
     · simp only [← hz,zero_mul,le_refl]
     · exact le_mul_of_one_le_right hl.le (P.penalty_bad hl hi)

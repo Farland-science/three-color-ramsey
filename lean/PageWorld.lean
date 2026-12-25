@@ -1,4 +1,8 @@
-import PageExtremal
+module
+
+public import PageExtremal
+
+@[expose] public section
 
 /-! Normalize a hypothetical extremal configuration. Only positive-mass
 rows are used when dividing by an entry. -/
@@ -73,16 +77,16 @@ def μ : Law V where
 
 theorem distrib : Distribution P.n P.M P.ν P.h P.X P.μ := by
   intro i
-  by_cases hi : i ∈ P.X <;> simp only [μ,hi,if_true,if_false]
+  by_cases hi : i ∈ P.X <;> simp only [μ,hi,ite_true,ite_false]
 
 theorem live_mem {i : V} (hi : 0 < P.μ.w i) : i ∈ P.X := by
   by_contra hx
-  rw [P.distrib i, if_neg hx] at hi
+  rw [P.distrib i, ite_eq_right hx] at hi
   exact lt_irrefl _ hi
 
 theorem live_entry {i : V} (hi : 0 < P.μ.w i) (j : I) : 0 < P.E i j := by
   have hx := P.live_mem hi
-  rw [P.distrib i, if_pos hx] at hi
+  rw [P.distrib i, ite_eq_left hx] at hi
   by_contra! hno
   have hz : row P.n P.M P.ν P.h i = 0 :=
     prod_eq_zero (mem_univ j) (by

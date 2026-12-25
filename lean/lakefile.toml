@@ -1,12 +1,60 @@
 name = "ramsey_affine"
-version = "1.0.0"
-defaultTargets = ["AffineProof"]
-
-[[lean_lib]]
-name = "AffineProof"
-roots = ["AffineMain"]
+version = "1.1.0"
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "AffineProof"
+roots = [
+  "AffBalance", "AffBernstein", "AffBernsteinPack", "AffBounds",
+  "AffChecker", "AffCorner", "AffData", "AffFaceRule",
+  "AffFaces", "AffGeometry", "AffLower", "AffQuad",
+  "AffRapid", "AffSafety", "AffTile00", "AffTile01",
+  "AffTile02", "AffTile03", "AffTile04", "AffTile05",
+  "AffTile06", "AffTile07", "AffTile08", "AffTile09",
+  "AffTile10", "AffTile11", "AffTile12", "AffTile13",
+  "AffTile14", "AffTile15", "AffTile16", "AffTile17",
+  "AffTile18", "AffTile19", "AffTile20", "AffTile21",
+  "AffTile22", "AffTile23", "AffTile24", "AffTile25",
+  "AffTile26", "AffTile27", "AffTile28", "AffTile29",
+  "AffTranslation", "AffVerify", "AffineAssemble", "AffineBands",
+  "AffineBook", "AffineClosing", "AffineConclusion", "AffineConvex",
+  "AffineCoverDefs", "AffineCubic", "AffineCycle", "AffineDiv",
+  "AffineFee", "AffineFiniteCover", "AffineFirstData", "AffineFirstRows0",
+  "AffineFirstRows1", "AffineFirstRows2", "AffineFirstRows3", "AffineFirstRows4",
+  "AffineFirstRows5", "AffineFirstRows6", "AffineFirstRows7", "AffineFirstRun",
+  "AffineGrades", "AffineGrid", "AffineLinear", "AffineLinearProof",
+  "AffineMain", "AffineMix", "AffineOffer", "AffineOrders",
+  "AffinePair", "AffinePairChain", "AffinePairData", "AffinePairRows1238",
+  "AffinePairRows1260", "AffinePairRows1279", "AffinePairRows1295", "AffinePairRows1310",
+  "AffinePairRows1326", "AffinePairRows1338", "AffinePairRows1352", "AffinePairRows1368",
+  "AffinePairRows1379", "AffinePairRows1392", "AffinePairRows1408", "AffinePatches",
+  "AffinePrices", "AffineProfiles", "AffineRaw", "AffineStatement",
+  "AffineThird", "AffineThirdWindow", "AffineTop", "AffineTransfer",
+  "PageAffine", "PageAim", "PageAverage", "PageBalance",
+  "PageBounds", "PageChecker", "PageColumn", "PageCommon",
+  "PageCore", "PageData", "PageDeviation", "PageDiagonal",
+  "PageEngine", "PageEnvelope", "PageExp", "PageExtremal",
+  "PageFine", "PageFraction", "PageGeneralTilt", "PageGram",
+  "PageGrid", "PageMaximum", "PageMoment", "PageNat",
+  "PagePayments", "PagePivot", "PageQuad", "PageRegular",
+  "PageRoom", "PageSafety", "PageScaledExp", "PageSchur",
+  "PageShape", "PageShifts", "PageSingle", "PageStandard",
+  "PageStationary", "PageTerms", "PageTests", "PageThreshold",
+  "PageTransfer", "PageTranslation", "PageTree", "PageTwin",
+  "PageTwinPower", "PageUniversal", "PageVariational", "PageWorld",
+  "ProfileBase", "TwinCheck", "TwinData", "TwinGeometry",
+  "TwinProof", "TwinShape", "TwinTangent", "TwinTile0",
+  "TwinTile1", "TwinTile2", "TwinTile3", "TwinTile4",
+  "TwinTile5",
+]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,5 +1,9 @@
-import PageVariational
-import PageAim
+module
+
+public import PageVariational
+public import PageAim
+
+@[expose] public section
 
 /-! The weighted comparison and its finite graph input. All auxiliary
 orders are allowed to vary independently. A column only needs an upper

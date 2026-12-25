@@ -1,4 +1,8 @@
-import AffineCoverDefs
+module
+
+public import AffineCoverDefs
+
+@[expose] public section
 
 /-! Compactness and simultaneous row bounds for the two terminal case partitions. -/
 
@@ -16,7 +20,7 @@ private theorem cover_finite {K : Set Rates} (hK : IsCompact K)
   let U (p : K) := {q : Rates | ∀ c, p.val c - r p / 2 < q c}
   have hOpen (p : K) : IsOpen (U p) := by
     unfold U
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact isOpen_iInter_of_finite fun c => isOpen_lt continuous_const (continuous_apply c)
   have hCover : K ⊆ ⋃ p, U p := by
     intro q hq

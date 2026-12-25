@@ -1,18 +1,22 @@
-import AffineBook
-import AffinePair
-import AffinePairChain
-import AffinePairRows1238
-import AffinePairRows1260
-import AffinePairRows1279
-import AffinePairRows1295
-import AffinePairRows1310
-import AffinePairRows1326
-import AffinePairRows1338
-import AffinePairRows1352
-import AffinePairRows1368
-import AffinePairRows1379
-import AffinePairRows1392
-import AffinePairRows1408
+module
+
+public import AffineBook
+public import AffinePair
+public import AffinePairChain
+public import AffinePairRows1238
+public import AffinePairRows1260
+public import AffinePairRows1279
+public import AffinePairRows1295
+public import AffinePairRows1310
+public import AffinePairRows1326
+public import AffinePairRows1338
+public import AffinePairRows1352
+public import AffinePairRows1368
+public import AffinePairRows1379
+public import AffinePairRows1392
+public import AffinePairRows1408
+
+@[expose] public section
 
 namespace Page.Affine
 

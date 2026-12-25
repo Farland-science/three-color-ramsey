@@ -1,4 +1,8 @@
-import AffRapid
+module
+
+public import AffRapid
+
+@[expose] public section
 
 namespace Page.Affine.Box
 

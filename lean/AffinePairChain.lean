@@ -1,10 +1,14 @@
-import AffinePair
+module
+
+public import AffinePair
+
+@[expose] public section
 
 /-! L9. A nonempty list of checked bands covers a closed interval.
 Each join checks equality on the integer grid. The last band must end at H. -/
 namespace Page.Affine
 
-private def dualChain (s : Data) (n i S H : ℕ) (b : Band) (bs : List Band) : Bool :=
+def dualChain (s : Data) (n i S H : ℕ) (b : Band) (bs : List Band) : Bool :=
   bs.foldr (fun c rest a =>
       checkBand s n i S a && decide (a.h = c.l) && rest c)
     (fun a => checkBand s n i S a && decide (a.h = H)) b

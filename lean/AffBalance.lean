@@ -1,5 +1,9 @@
-import AffRapid
-import AffTranslation
+module
+
+public import AffRapid
+public import AffTranslation
+
+@[expose] public section
 
 /-! The fast evaluator splits each coefficient into two natural
 numbers. This file verifies its equality to the signed formulas. -/
@@ -429,7 +433,7 @@ def axis (b : Bool) (x : ℝ) := if b then -x else x
 set_option maxHeartbeats 3000000 in
 theorem oriented (p : Coeff) (a b : Bool) (x y : ℝ) :
     eval (orient p a b) x y = eval p (axis a x) (axis b y) := by
-  cases a <;> cases b <;> simp only [axis,orient,eval,if_true,if_false,
+  cases a <;> cases b <;> simp only [axis,orient,eval,ite_true,ite_false,
     Bool.false_eq_true,Int.cast_neg] <;> ring
 
 end Page.Affine.Rapid

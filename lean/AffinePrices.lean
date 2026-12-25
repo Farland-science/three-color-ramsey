@@ -1,6 +1,10 @@
-import AffineBook
-import AffineTop
-import PageGrid
+module
+
+public import AffineBook
+public import AffineTop
+public import PageGrid
+
+@[expose] public section
 
 /-!
 Triple price certificate for the compact affine comparison.

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! Independent statements about complete three-color graphs. The
 values on the diagonal are immaterial and every edge has exactly one color. -/

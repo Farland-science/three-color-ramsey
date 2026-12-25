@@ -1,4 +1,8 @@
-import AffineLinear
+module
+
+public import AffineLinear
+
+@[expose] public section
 open Finset Real Page.Cells Page.Checked
 namespace Page.Affine
 structure PolyData where

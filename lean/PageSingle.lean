@@ -1,4 +1,8 @@
-import PageTerms
+module
+
+public import PageTerms
+
+@[expose] public section
 
 /-! A single active column with no buffer. Bernoulli's inequality at a
 shifted point gives a global affine lower bound on a positive-part power. -/
@@ -61,7 +65,7 @@ private theorem single_affine {u B : ℝ} (m : ℕ) (hu : 0 < u) (hz : 0 < z) (h
   calc
     _ = u^m * (z*C + L * (z*x)) := by ring
     _ ≤ u^m * (L * (1 - (m : ℝ) * (u-1)) + L * (z*x)) :=
-      mul_le_mul_of_nonneg_left (add_le_add_right hI _) (pow_nonneg hu.le _)
+      mul_le_mul_of_nonneg_left (add_le_add_left hI _) (pow_nonneg hu.le _)
     _ = L * (u^m * (1 - (m : ℝ) * (u-1) + z*x)) := by ring
     _ ≤ L * v^(m+1) := mul_le_mul_of_nonneg_left (single_bernoulli m hu (z*x)) hL.le
     _ ≤ z * u^m * B * v^(m+1) :=
@@ -93,7 +97,7 @@ private theorem single_scalar (hz : 0 < z) (hb : 0 < b) (hL : 0 < L) (hC : 0 < C
   have hu : 0 < u := exp_pos _
   have hpow : u^m = exp s := by
     unfold u
-    rw [← exp_nat_mul, mul_div_cancel₀ _ hm.ne']
+    rw [← exp_natCast_mul, mul_div_cancel₀ _ hm.ne']
   have hrlo : exp (-δ/2) ≤ r := by
     linarith only [(abs_le.mp (hr.trans (min_le_left _ _))).1]
   have hrhi : (r - 1) * (z*C) ≤ L*(δ/4) :=

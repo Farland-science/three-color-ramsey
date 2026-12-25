@@ -1,4 +1,8 @@
-import PageAverage
+module
+
+public import PageAverage
+
+@[expose] public section
 
 /-! Uniform column weights and a fixed shift yield the claimed logarithmic
 comparison. The degree margin and additive constant are selected before
@@ -43,7 +47,7 @@ private theorem uniform_entry (hY : ∀ j, (Y j).Nonempty) (j : I) (i : V) {a : 
           (Y j).card * shiftedP T d j - (Y j).card * (d/4)) := by
   rw [entry,← sum_subset (subset_univ (Y j)) (by
     intro y _ hy
-    simp only [uniform,if_neg hy,Real.zero_rpow hp.ne',zero_mul])]
+    simp only [uniform,ite_eq_right hy,Real.zero_rpow hp.ne',zero_mul])]
   have he :
       (∑ y ∈ Y j, (uniform (Y j) (hY j)).w y ^ a j *
           matrix T χ d (seedShift I d) j i y) =
@@ -52,7 +56,7 @@ private theorem uniform_entry (hY : ∀ j, (Y j).Nonempty) (j : I) (i : V) {a : 
     rw [mul_sum]
     apply sum_congr rfl
     intro y hy
-    simp only [uniform,if_pos hy,matrix,kernel,seed,seedShift]
+    simp only [uniform,ite_eq_left hy,matrix,kernel,seed,seedShift]
   rw [he,sum_sub_distrib,sum_sub_distrib,sum_const,sum_const,nsmul_eq_mul,nsmul_eq_mul,bit_sum]
 
 private theorem dense_entry (fine : Fine T d τ n) (hY : ∀ j, (Y j).Nonempty)
@@ -85,7 +89,7 @@ private theorem dense_entry (fine : Fine T d τ n) (hY : ∀ j, (Y j).Nonempty)
   have hz : 0 ≤ seedShift I d j := div_nonneg fine.pos.le (by norm_num)
   apply le_trans _ (pow_le_pow_left₀ (mul_nonneg hz (Real.exp_pos _).le)
     (hx.trans (le_max_right _ _)) n)
-  rw [mul_pow,← Real.exp_nat_mul]
+  rw [mul_pow,← Real.exp_natCast_mul]
   have hmul : (n:ℝ) * (shiftedT T d j / n * size (Y j)) = shiftedT T d j * size (Y j) := by
     field_simp
   rw [hmul]
@@ -98,7 +102,7 @@ private theorem dense_rows (fine : Fine T d τ n) (hY : ∀ j, (Y j).Nonempty)
   apply sum_le_sum
   intro i hi
   rw [pref,dot,Real.exp_sum,← prod_pow,← prod_mul_distrib]
-  exact prod_le_prod (fun _ _ => mul_nonneg (pow_nonneg (div_nonneg fine.pos.le (by norm_num)) n)
+  exact prod_le_prod₀ (fun _ _ => mul_nonneg (pow_nonneg (div_nonneg fine.pos.le (by norm_num)) n)
     (Real.exp_pos _).le) (fun j _ => dense_entry fine hY j i hi (hd j))
 
 private theorem finish_dense (fine : Fine T d τ n) (good : Allowed T.toTest χ L k X Y)
@@ -108,7 +112,7 @@ private theorem finish_dense (fine : Fine T d τ n) (good : Allowed T.toTest χ 
       charge T.a k + dot T.t L + (Real.log n - 2*Real.log (pref I d n)) := by
   have hu := hb (fun j => uniform (Y j) (good.Yne j)) (seedShift I d) ⟨by
     intro j y hy
-    exact if_neg hy, fun j => by unfold seedShift; constructor <;> linarith only [fine.pos,fine.small]⟩
+    exact ite_eq_right hy, fun j => by unfold seedShift; constructor <;> linarith only [fine.pos,fine.small]⟩
   have hp := pref_pos fine.pos I n
   have hx : 0 < (X.card:ℝ) := by exact_mod_cast card_pos.mpr good.Xne
   have hn : 0 < (n:ℝ) := Nat.cast_pos.mpr fine.npos

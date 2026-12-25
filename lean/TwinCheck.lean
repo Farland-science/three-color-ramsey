@@ -1,5 +1,9 @@
-import PageChecker
-import TwinData
+module
+
+public import PageChecker
+public import TwinData
+
+@[expose] public section
 
 /-! Common denominator 10^19 for all six normalized polynomial tables. -/
 namespace Page.Twin

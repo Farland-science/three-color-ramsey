@@ -1,4 +1,8 @@
-import PageFine
+module
+
+public import PageFine
+
+@[expose] public section
 
 /-! Decreasing an order by taking a monochromatic neighborhood.
 An inactive pivot changes only the row set and the pivot color's order. -/
@@ -81,20 +85,20 @@ theorem Allowed.neighborhood (h : Allowed T.toTest χ L k X Y)
   rows a := by
     by_cases ha : a = c
     · subst a
-      simpa only [lowerOrder,if_true] using (h.rows c).pivot hs hv
+      simpa only [lowerOrder,ite_true] using (h.rows c).pivot hs hv
         (show near χ c v X ⊆ near χ c v X from Subset.rfl)
-    · simpa only [lowerOrder,if_neg ha] using (h.rows a).sub (near_sub χ c v X)
+    · simpa only [lowerOrder,ite_eq_right ha] using (h.rows a).sub (near_sub χ c v X)
   together j := by
     by_cases hj : T.col j = c
     · have hh := h.together j
       rw [hj] at hh
-      simp only [cutColumns,hj,if_true,lowerOrder]
+      simp only [cutColumns,hj,ite_true,lowerOrder]
       apply hh.pivot hs (mem_union_left _ hv)
       intro y hy
       rcases mem_union.mp hy with he|he
       · exact mem_filter.mpr ⟨mem_union_left _ (mem_filter.mp he).1,(mem_filter.mp he).2⟩
       · exact mem_filter.mpr ⟨mem_union_right _ (mem_filter.mp he).1,(mem_filter.mp he).2⟩
-    · simp only [lowerOrder,if_neg hj]
+    · simp only [lowerOrder,ite_eq_right hj]
       exact (h.together j).sub (union_subset_union (near_sub _ _ _ _) (cut_sub _ _ _ _ _ _))
   bound j m hm Z hz := by
     have hle : lowerOrder k c (T.col j) ≤ k (T.col j) := by

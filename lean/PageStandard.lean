@@ -1,4 +1,8 @@
-import PageAim
+module
+
+public import PageAim
+
+@[expose] public section
 
 /-! The fixed signed buffer in the final three-color comparison is a
 special case of the configurable comparison, at total weight below 14. -/
@@ -23,7 +27,7 @@ theorem standard (base : Common) (env : AffineEnvelopeClaim) : Standard := by
     apply le_trans (pow_le_pow_right₀ (show (1:ℝ) ≤ 2 by norm_num) hsize)
     norm_num
   have he : Real.exp (14*Real.log 2) = (2:ℝ)^14 := by
-    have h := Real.exp_nat_mul (Real.log 2) 14
+    have h := Real.exp_natCast_mul 14 (Real.log 2)
     rw [Real.exp_log (by norm_num : (0:ℝ)<2)] at h
     norm_num at h ⊢
     exact h

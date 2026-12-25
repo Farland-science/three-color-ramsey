@@ -1,6 +1,10 @@
-import PageBalance
-import PageTranslation
-import PageSafety
+module
+
+public import PageBalance
+public import PageTranslation
+public import PageSafety
+
+@[expose] public section
 
 /-! The translated integer table gives an upper polynomial on the
 entire square. Equality of the signed and natural translations and
@@ -18,10 +22,10 @@ theorem axis_coord (x d : ℤ) (a : ℝ) :
   rw [Int.natCast_natAbs,Int.cast_abs]
   by_cases h : x < 0
   · have hx : (x:ℝ) < 0 := by exact_mod_cast h
-    simp only [axis,h,decide_true,if_true,abs_of_neg hx,Box.coord]
+    simp only [axis,h,decide_true,ite_true,abs_of_neg hx,Box.coord]
     ring
   have hx : (0:ℝ) ≤ x := by exact_mod_cast (not_lt.mp h)
-  simp only [axis,decide_eq_true_eq,if_neg h,abs_of_nonneg hx,Box.coord]
+  simp only [axis,decide_eq_true_eq,ite_eq_right h,abs_of_nonneg hx,Box.coord]
   ring
 
 theorem direct_eval (p : Coeff) (x y d : ℤ) (hd : 0 < d) (a t : ℝ) :

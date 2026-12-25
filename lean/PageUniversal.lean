@@ -1,16 +1,20 @@
-import PageCommon
-import PageMaximum
-import PageTransfer
-import PageSchur
-import PageMoment
-import PageDeviation
-import PageShape
-import PageGeneralTilt
-import PageStandard
-import PageEnvelope
-import PageSingle
-import AffineOffer
-import PageTwinPower
+module
+
+public import PageCommon
+public import PageMaximum
+public import PageTransfer
+public import PageSchur
+public import PageMoment
+public import PageDeviation
+public import PageShape
+public import PageGeneralTilt
+public import PageStandard
+public import PageEnvelope
+public import PageSingle
+public import AffineOffer
+public import PageTwinPower
+
+@[expose] public section
 
 /-! The three versions of the weighted comparison used in the proof.
 Every claim here is uniform over the sizes of all row and column sets. -/

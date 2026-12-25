@@ -1,5 +1,9 @@
-import AffChecker
-import AffLower
+module
+
+public import AffChecker
+public import AffLower
+
+@[expose] public section
 
 /-! Exhaustiveness of the dyadic subdivision. Both sides of a split
 include their common boundary. The discarded quadrant condition is

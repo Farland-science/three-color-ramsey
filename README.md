@@ -2,7 +2,7 @@
 
 Nikita Lebedev · December 25, 2026 · Preprint
 
-[Read the paper](paper/affine.pdf) · [LaTeX source](paper/affine.tex) · [Proof guide](lean/ProofGuide.md) · [Formal statements](lean/AffineStatement.lean)
+[Read the paper](paper/affine.pdf) · [LaTeX source](paper/affine.tex) · [Proof guide](lean/ProofGuide.md) · [Formal statements](lean/Challenge.lean) · [Proved statements](lean/Solution.lean)
 
 Color every edge of a complete graph red, blue or green. How many vertices guarantee a group of size *k* with all its edges the same color? For all sufficiently large *k*, fewer than $18.75^k$ vertices suffice.
 
@@ -53,7 +53,9 @@ This checks the file hashes, compares the Lean source with the recorded verifica
 python3 -B verify.py --receipts-only
 ~~~
 
-For a fresh proof build and kernel replay use the [Lean instructions](lean/README.md). That requires Lean 4.24.0 and the pinned, prebuilt Mathlib dependencies. The [recorded replay](lean/receipt.json) covers 24,455 declarations in 161 source modules, with no skipped declarations. It matches all seven theorem statements listed in [endpoints.txt](lean/endpoints.txt). The trusted inputs include the Lean compiler, kernel, prebuilt libraries and host environment. The replay uses the Lean kernel a second time.
+For a fresh proof build with Lean 4.37.1, see the [Lean instructions](lean/README.md). The [standalone statement file](lean/Challenge.lean) gives the precise definition of the Ramsey number and the quantifiers in the three claims. The [proof](lean/Solution.lean) and statement can be compared with Lake Comparator. The [local verification record](lean/receipt.json) is specific to this revision.
+
+The [original publication](https://github.com/Farland-science/three-color-ramsey/tree/14e2e58d7da575c55e327aeb27f26e245f74dd4c) contains the same paper and a Lean 4.24.0 development. This version ports that proof to the module system and adds an independently readable statement file. The [formalization metadata](lean/formalization.yaml) describe the sources, scope and review history. This snapshot is distributed under [CC BY 4.0](LICENSE).
 
 To build the article locally with a LaTeX installation including TikZ and Latin Modern, run
 

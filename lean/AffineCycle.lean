@@ -1,4 +1,8 @@
-import AffineCoverDefs
+module
+
+public import AffineCoverDefs
+
+@[expose] public section
 
 open Finset Real
 noncomputable section

@@ -1,4 +1,4 @@
-"""Verify release hashes and cross-check the stored Lean transcript. Python 3.10+."""
+"""Verify release hashes and inspect the recorded Lean checks. Python 3.10+."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +29,7 @@ ARITHMETIC = [
         "recount/curve-log.txt"
     ]
 ]
-NMODULE, NDECL, NCLAIMS = 161, 24455, 7
+
 
 
 def require(ok, message):
@@ -56,50 +56,40 @@ def inventory(root):
 
 
 def check_receipt():
-    checked = inventory(BASE)
-    require("verify.py" in checked and "lean/SHA256SUMS" in checked, "Wrong inventory")
-    files = inventory(LEAN)
-    require(all(checked.get("lean/" + n) == h for n,h in files.items()),
-            "Inconsistent proof inventories")
-    require({"modules.json", "receipt.json", "proof-output.txt", "endpoints.txt",
-             "Replay.lean", "check.py"} <= files.keys(), "Incomplete proof files")
-    manifest = json.loads((LEAN / "modules.json").read_text(encoding="utf8"))
-    r = json.loads((LEAN / "receipt.json").read_text(encoding="utf8"))
-    modules = manifest["order"]
-    require(NMODULE == len(set(modules)) == len(modules), "Unexpected module count")
-    require(set(r["objects"]) == set(modules), "Object inventory mismatch")
-    require({m+".lean" for m in modules} | {"Replay.lean"} ==
-            {p.name for p in LEAN.glob("*.lean")}, "Unexpected Lean source set")
-    require(all(files.get(n) == h for n,h in r["sources"].items()) and
-            all(m+".lean" in r["sources"] for m in modules), "Source mismatch")
-    require(r["declarations"] == NDECL and r["skipped"] == 0, "Incomplete replay")
-    require(r["endpoints"] == manifest["targets"] and len(r["endpoints"]) == NCLAIMS,
-            "Changed statement list")
-    names = (LEAN / "endpoints.txt").read_text(encoding="utf8").splitlines()
-    require(names == list(r["endpoints"]), "Changed endpoint order")
-    log = (LEAN / "proof-output.txt").read_text(encoding="utf8").splitlines()
-    require(log == [r["lean"]] + ["Built " + m for m in modules] + r["replay"],
-            "Transcript mismatch")
-    a = [re.fullmatch(r"(?:claims|proof) objects (\d+) declarations (\d+) skipped 0", x)
-         for x in r["replay"]]
-    counts = [(int(x[1]),int(x[2])) for x in a if x]
-    require(len(counts) == 2 and sum(q[0] for q in counts) == NMODULE and
-            sum(q[1] for q in counts) == NDECL, "Recorded counts do not match")
-    permitted = {"Classical.choice", "propext", "Quot.sound"}
-    found = set()
-    for line in r["replay"]:
-        ax = re.fullmatch(r"(\S+) #\[(.*)\]", line)
-        if ax:
-            require(set(filter(None, ax[2].split(", "))) <= permitted, "Unexpected axiom")
-            found.add(ax[1])
-    for theorem, statement in r["endpoints"].items():
-        require(f"{theorem} matches {statement}" in log and theorem in found,
-                f"Missing recorded check for {theorem}")
-    require(log[-1] == f"PASS {NCLAIMS} endpoints", "Missing final record")
+    checked, files = inventory(BASE), inventory(LEAN)
+    require({"verify.py", "lean/SHA256SUMS", "LICENSE", "paper/affine.pdf"} <= checked.keys(),
+            "Incomplete release inventory")
+    require({k[5:]: h for k, h in checked.items() if k.startswith("lean/") and
+             k != "lean/SHA256SUMS"} == files, "Inconsistent proof inventories")
+    require({"Challenge.lean", "Solution.lean", "check.py", "endpoints.txt",
+             "comparator.json", "formalization.yaml", "receipt.json",
+             "proof-output.txt", "lean-toolchain", "lakefile.toml", "lake-manifest.json"}
+            <= files.keys(), "Incomplete proof files")
+    # Use the same record parser as the checker without starting Lean.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ramsey_check", LEAN / "check.py")
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    record = json.loads((LEAN / "receipt.json").read_text(encoding="utf8"))
+    require(record["source_sha256"] == checker.inputs(), "Proof inputs differ from receipt")
+    require(record["toolchain"] == (LEAN / "lean-toolchain").read_text().strip(),
+            "Unexpected toolchain")
+    modules = checker.proof_modules()
+    require(len(modules) == 162 and record["module_replay"] == modules,
+            "Proof module list or replay record changed")
+    inspected = checker.parse_axioms((LEAN / "proof-output.txt").read_text(encoding="utf8"))
+    require(record["axiom_dependencies"] == inspected, "Axiom audit does not match")
+    require(record["configuration"] == checker.configuration(), "Different Comparator targets")
+    require(record["judgement"] == "accepted" and record["sandboxed"] is True,
+            "Missing sandboxed acceptance")
+    require(record["kernel_judgements"] == dict.fromkeys(checker.KERNELS, "success"),
+            "Missing kernel verdict")
+    require(record["stages"] == dict.fromkeys(checker.STAGES, "success"),
+            "Missing Comparator stage")
     print(f"Files matching SHA-256: {len(checked)}")
-    print(f"Stored Lean record: {NMODULE} modules, {NDECL} declarations, "
-          f"0 skipped, {NCLAIMS} theorem statements.")
-    print("This checks recorded evidence. For a new kernel replay see lean/README.md.")
+    print(f"Recorded proof replay: {len(modules)} modules, {len(inspected)} theorem axiom sets.")
+    print("Recorded comparison: three statements accepted by Lean, con-ron and NanoDa.")
+    print("This reads stored evidence. Use lean/check.py for a new proof check.")
 
 
 def main():

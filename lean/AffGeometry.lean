@@ -1,5 +1,9 @@
-import AffData
-import PageTests
+module
+
+public import AffData
+public import PageTests
+
+@[expose] public section
 
 /-!
 Degree-nine polynomial estimates and cube reduction for the affine test.

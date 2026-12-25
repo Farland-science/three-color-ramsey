@@ -1,4 +1,8 @@
-import AffineCycle
+module
+
+public import AffineCycle
+
+@[expose] public section
 
 /-!
 The row windows yield one bound for all orders and all orientations of the book.
@@ -106,7 +110,7 @@ private def closingSimplex : Set Rates :=
 
 private theorem closingCompact : IsCompact closingSimplex := by
   apply isCompact_Icc.inter_right
-  exact isClosed_eq (continuous_finset_sum _ (fun c _ => continuous_apply c)) continuous_const
+  exact isClosed_eq (continuous_finsetSum _ (fun c _ => continuous_apply c)) continuous_const
 
 private def closingRate (χ : V → V → Col) (Y : Finset V) (x : V) : Rates :=
   fun c => (near χ c x Y).card / (Y.card : ℝ)
@@ -132,7 +136,7 @@ private theorem closingCenterMem [DecidableEq V] (χ : V → V → Col) {x : V} 
   have hs : ∑ c, closingCenter χ Y x c = 1 := by
     have h : (↑(∑ c, (near χ c x Y).card) : ℝ) + 1 = Y.card := by
       exact_mod_cast closingPartition χ hx
-    simp only [closingCenter, closingRate, sum_add_distrib, sum_ite_eq', mem_univ, if_true,
+    simp only [closingCenter, closingRate, sum_add_distrib, sum_ite_eq', mem_univ, ite_true,
       div_eq_mul_inv, ← sum_mul, ← Nat.cast_sum, ← add_mul, h, mul_inv_cancel₀ hn.ne']
   have hpos : ∀ c, 0 ≤ closingCenter χ Y x c := by
     intro c
@@ -247,9 +251,9 @@ private theorem closingPivot [DecidableEq V] (hs : ∀ v w, χ v w = χ w v)
         · exact hm _ hvb _ hwb hvw
     have h := ha c _ (insert_subset hx sub) he
     rw [card_insert_of_notMem hnot] at h
-    rw [closingLower, if_pos rfl]
+    rw [closingLower, ite_eq_left rfl]
     omega
-  · rw [closingLower, if_neg hi]
+  · rw [closingLower, ite_eq_right hi]
     exact ha i B sub hm
 
 private theorem closingDrop (u : Rates) (k : Orders) (c : Col) (hc : 1 < k c) :
@@ -265,10 +269,10 @@ private theorem closingDrop (u : Rates) (k : Orders) (c : Col) (hc : 1 < k c) :
         ∑ i ∈ univ.erase c, u i * k i := by
       apply sum_congr rfl
       intro i hi
-      rw [closingLower, if_neg (mem_erase.mp hi).1]
+      rw [closingLower, ite_eq_right (mem_erase.mp hi).1]
     rw [charge, charge, ← sum_erase_add _ _ (mem_univ c),
       ← sum_erase_add _ (fun i => u i * (k i : ℝ)) (mem_univ c)]
-    rw [he, closingLower, if_pos rfl, Nat.cast_sub (by omega : 1 ≤ k c), Nat.cast_one]
+    rw [he, closingLower, ite_eq_left rfl, Nat.cast_sub (by omega : 1 ≤ k c), Nat.cast_one]
     ring
 
 end Pivot
@@ -339,8 +343,8 @@ private theorem closingInduct (hn : 0 < n) (B : ℝ)
     (∀ x y, χ x y = χ y x) → Y.Nonempty → Avoids χ k Y →
     ∀ u, InBook S n u → size Y ≤ charge u k + B := by
   intro d
-  induction d using Nat.strong_induction_on with
-  | h d ih =>
+  induction d using Nat.strongRecOn with
+  | ind d ih =>
     intro k hd χ Y hs hY ha u hu
     obtain ⟨i, hi, σ, hmin⟩ := closingMin S hn k
     have hd' : (∑ c, (k ∘ σ) c) = d := (Equiv.sum_comp σ k).trans hd

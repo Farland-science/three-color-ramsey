@@ -1,5 +1,9 @@
-import AffVerify
-import AffLower
+module
+
+public import AffVerify
+public import AffLower
+
+@[expose] public section
 
 /-! On a closed square a bilinear expression is bounded above by
 its four corner values. Terms with both exponents even contribute

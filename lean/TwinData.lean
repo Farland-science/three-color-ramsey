@@ -1,4 +1,8 @@
-import PageTwin
+module
+
+public import PageTwin
+
+@[expose] public section
 
 /-! The six two-coordinate profiles. Parameters and coefficients are
 exact rational constants copied at their original scales. -/

@@ -1,4 +1,8 @@
-import AffBounds
+module
+
+public import AffBounds
+
+@[expose] public section
 
 /-! A dyadic certificate implies the original polynomial bound on its
 whole triangular domain. -/

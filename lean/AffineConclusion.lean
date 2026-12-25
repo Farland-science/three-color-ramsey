@@ -1,5 +1,9 @@
-import AffineStatement
-import AffineGrid
+module
+
+public import AffineStatement
+public import AffineGrid
+
+@[expose] public section
 
 /-! The plane for the constant row applies to unequal orders. Equal
 target orders then give the exponential estimate for the least winner. -/
@@ -88,7 +92,7 @@ theorem eventually_below (hr : RateClaim) {b : ℝ} (hb : Real.exp rate < b) :
   change C/(Real.log b-rate) < (k:ℝ) at hk
   apply (hC k).trans_lt
   have h₁ : rate*k+C < (k:ℝ)*Real.log b := by linarith only [(div_lt_iff₀ hlog).mp hk]
-  simpa only [Real.exp_nat_mul,Real.exp_log hp] using Real.exp_lt_exp.mpr h₁
+  simpa only [Real.exp_natCast_mul,Real.exp_log hp] using Real.exp_lt_exp.mpr h₁
 
 theorem ramsey_from (hr : RateClaim) : RamseyClaim := by
   refine ⟨(ramsey_uniform hr).1,?_⟩

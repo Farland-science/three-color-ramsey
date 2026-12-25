@@ -1,4 +1,8 @@
-import AffineGrid
+module
+
+public import AffineGrid
+
+@[expose] public section
 open Page.Cells Page.Checked
 namespace Page.Checked
 theorem div_sound : DivSound := by

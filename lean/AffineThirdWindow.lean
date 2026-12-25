@@ -1,4 +1,8 @@
-import AffineCubic
+module
+
+public import AffineCubic
+
+@[expose] public section
 
 /-! Pass to ordered coordinates, certify the three-column comparison and
 undo the relabeling. The same anchor coefficient is used at each color. -/

@@ -1,4 +1,8 @@
-import PageCore
+module
+
+public import PageCore
+
+@[expose] public section
 
 /-! Finite data for the simultaneous comparison. The set J indexes
 the active columns, with an injective map into the three edge colors. -/

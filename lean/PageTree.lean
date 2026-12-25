@@ -1,4 +1,8 @@
-import PageNat
+module
+
+public import PageNat
+
+@[expose] public section
 
 /-! A checked dyadic box cover. Terminal coordinates are supplied
 explicitly to keep the kernel arithmetic local. Equality checks bind

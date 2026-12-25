@@ -1,4 +1,8 @@
-import PageVariational
+module
+
+public import PageVariational
+
+@[expose] public section
 
 /-! Transfer of a bound on reweighted rows to a bound on the response. -/
 
@@ -44,7 +48,7 @@ private theorem transfer_row (n : ℕ) (B : I → V → V → ℝ) (ν ρ : I �
     row n B ν h i * response n B ν h f i ≤ row n B ρ h i * costProduct n ν h f := by
   unfold row response costProduct
   rw [← prod_mul_distrib, ← prod_mul_distrib]
-  refine prod_le_prod (fun j _ => mul_nonneg (pow_nonneg (le_max_left _ _) _)
+  refine prod_le_prod₀ (fun j _ => mul_nonneg (pow_nonneg (le_max_left _ _) _)
     (pow_nonneg (le_max_left _ _) _)) ?_
   intro j _
   have ha := (ν j).ge_zero (fun y => Real.rpow_nonneg (hf j y) (1 / h j))
@@ -59,7 +63,6 @@ private theorem transfer_row (n : ℕ) (B : I → V → V → ℝ) (ν ρ : I �
   intro y _
   rw [← mul_assoc, mul_div_cancel₀ _ hb.ne']
   have hy := congrArg (fun x : ℝ => x ^ h j) (fac j y)
-  dsimp only at hy
   rw [Real.mul_rpow ((ν j).nonneg y) (Real.rpow_nonneg (hf j y) _),
       ← Real.rpow_mul (hf j y), div_mul_cancel₀ _ (hh j).ne', Real.rpow_one,
       Real.mul_rpow ((ρ j).nonneg y) ha] at hy
@@ -77,7 +80,6 @@ theorem transfer : TransferClaim := by
       (fun y => (ν j).w y * (f j y) ^ (1 / h j)) (a j) ?_ ?_ rfl
     · exact fun y => mul_nonneg ((ν j).nonneg y) (Real.rpow_nonneg (hf j y) _)
     · intro y hy
-      dsimp only
       rcases hs j y hy with hw | hfy
       · rw [hw, zero_mul]
       · rw [hfy, Real.zero_rpow (one_div_pos.mpr (hh j)).ne', mul_zero]

@@ -1,4 +1,8 @@
-import AffVerify
+module
+
+public import AffVerify
+
+@[expose] public section
 
 /-! A common cover for several choices of local exponential comparisons. -/
 namespace Page.Affine.Box

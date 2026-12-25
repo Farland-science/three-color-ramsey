@@ -1,5 +1,9 @@
-import AffineLinear
-import AffData
+module
+
+public import AffineLinear
+public import AffData
+
+@[expose] public section
 
 open Finset Real
 noncomputable section

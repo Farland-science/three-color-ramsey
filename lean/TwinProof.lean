@@ -1,10 +1,14 @@
-import TwinShape
-import TwinTile0
-import TwinTile1
-import TwinTile2
-import TwinTile3
-import TwinTile4
-import TwinTile5
+module
+
+public import TwinShape
+public import TwinTile0
+public import TwinTile1
+public import TwinTile2
+public import TwinTile3
+public import TwinTile4
+public import TwinTile5
+
+@[expose] public section
 
 namespace Page.Twin
 

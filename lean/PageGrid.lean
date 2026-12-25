@@ -1,4 +1,8 @@
-import PageExp
+module
+
+public import PageExp
+
+@[expose] public section
 
 /-! Real comparisons from natural number certificates. Grid inputs are
 scaled by 10^16, while expFloor outputs are scaled by 10^40. -/

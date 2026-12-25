@@ -1,4 +1,8 @@
-import TwinCheck
+module
+
+public import TwinCheck
+
+@[expose] public section
 
 /-! Real normalization of the two-coordinate polynomial data. -/
 open Real

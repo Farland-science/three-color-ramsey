@@ -1,4 +1,8 @@
-import PageGram
+module
+
+public import PageGram
+
+@[expose] public section
 
 /-! The costs of the color and sign tilts. Restricting a color column
 is legal because its matching tilt is one and the diagonal is zero. -/
@@ -22,7 +26,7 @@ private theorem payment {v : V} (hv : P.Good v) (z K : I → ℝ)
       P.cert.pos.le)
   apply le_trans _ (Real.exp_le_exp.mpr hu)
   rw [Real.exp_sum]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro j _
     exact Real.rpow_nonneg ((P.ν j).ge_zero (fun y => Real.rpow_nonneg (hn j y) _)) _
   · intro j _
@@ -77,12 +81,12 @@ theorem color_support (v : V) (c : Col) (j : I) (y : V)
   by_cases hyn : y ∈ P.Y j
   · have hmatch : P.T.col j = c := by
       by_contra hn
-      rw [cutColumns,if_neg hn] at hy
+      rw [cutColumns,ite_eq_right hn] at hy
       exact hy hyn
     subst c
-    rw [cutColumns,if_pos rfl] at hy
+    rw [cutColumns,ite_eq_left rfl] at hy
     have he : ¬ IsEdge P.χ (P.T.col j) v y := fun h => hy (mem_filter.mpr ⟨hyn,h⟩)
-    have hz : P.bits j v y = 0 := if_neg he
+    have hz : P.bits j v y = 0 := ite_eq_right he
     right
     rw [tilt,P.cert.approved.matchTilt,centered,hz,zero_div]
     ring

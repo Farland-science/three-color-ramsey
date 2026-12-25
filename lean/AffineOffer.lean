@@ -1,4 +1,8 @@
-import PageTerms
+module
+
+public import PageTerms
+
+@[expose] public section
 
 /-! Convert the scalar price tests to a one-column comparison, then use
 the same set for rows and columns to obtain the first-profile walk. -/

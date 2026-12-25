@@ -1,4 +1,8 @@
-import PagePayments
+module
+
+public import PagePayments
+
+@[expose] public section
 
 /-! The vertex at the pivot is not in its own color neighborhood. Its
 individual contribution is covered by the original column size bounds. -/
@@ -24,7 +28,7 @@ private theorem row_upper (bound : NormClaim) (nu : I → Law V)
     (hs : ∀ j, Supported (nu j) (P.Y j)) (i : V) :
     row P.n P.M nu P.h i ≤ Real.exp (dot P.J (fun j => size (P.Y j))) := by
   rw [dot,Real.exp_sum]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · exact fun _ _ => pow_nonneg (le_max_left _ _) _
   intro j _
   have hne := (hs j).nonempty
@@ -33,7 +37,7 @@ private theorem row_upper (bound : NormClaim) (nu : I → Law V)
   have hu := bound (nu j) (P.Y j) (P.h j) hne (hs j) (P.cert.hpos j) (P.cert.hle j)
   apply (pow_le_pow_left₀ (le_max_left _ _) ((P.entry_upper nu i j).trans hu) P.n).trans
   apply le_of_eq
-  rw [Real.rpow_def_of_pos hp,← Real.exp_nat_mul]
+  rw [Real.rpow_def_of_pos hp,← Real.exp_natCast_mul]
   have he : 1-P.h j = P.J j/P.n := by
     change 1-(1-P.J j/P.n) = _
     ring

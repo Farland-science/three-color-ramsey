@@ -1,4 +1,8 @@
-import AffineThird
+module
+
+public import AffineThird
+
+@[expose] public section
 
 /-! The three column test is valid on the full ordered simplex. -/
 open Finset Real
@@ -115,7 +119,7 @@ theorem tri_approved (cert : PolynomialCertificate) {p : Rates} {b : Raw 3}
     exact (mul_div_cancel₀ (b.a j) (ht j).ne').symm
   · intro i
     change spread i 1 0.292 i = 1
-    exact if_pos rfl
+    exact ite_eq_left rfl
   · exact (congrArg (· + allowance) (tri_bill b p)).le.trans_lt hf
 
 end Page.Affine

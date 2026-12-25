@@ -1,21 +1,25 @@
-import AffineProfiles
-import AffineThirdWindow
-import AffineConclusion
-import AffineMix
-import AffineTransfer
-import AffineLinearProof
-import AffineFirstData
-import AffineDiv
-import AffineFee
-import AffineBands
-import AffinePairData
-import AffinePatches
-import AffineConvex
-import AffinePrices
-import PageUniversal
-import TwinProof
-import AffGeometry
-import AffBernstein
+module
+
+public import AffineProfiles
+public import AffineThirdWindow
+public import AffineConclusion
+public import AffineMix
+public import AffineTransfer
+public import AffineLinearProof
+public import AffineFirstData
+public import AffineDiv
+public import AffineFee
+public import AffineBands
+public import AffinePairData
+public import AffinePatches
+public import AffineConvex
+public import AffinePrices
+public import PageUniversal
+public import TwinProof
+public import AffGeometry
+public import AffBernstein
+
+@[expose] public section
 
 /-! The ranges partition the compact table into one distinguished row,
 1,237 single-column rows and 176 two-column rows. All refer to the full

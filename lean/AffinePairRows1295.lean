@@ -1,5 +1,9 @@
-import AffineBook
-import AffinePairChain
+module
+
+public import AffineBook
+public import AffinePairChain
+
+@[expose] public section
 
 namespace Page.Affine
 

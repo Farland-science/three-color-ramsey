@@ -1,5 +1,9 @@
-import TwinCheck
-import PageBounds
+module
+
+public import TwinCheck
+public import PageBounds
+
+@[expose] public section
 
 /-! Two simultaneous affine comparisons on one square. The additional
 term uses the sign of each center coordinate. It is bounded above by
@@ -35,9 +39,9 @@ theorem primary (x y d tx ty w : ℤ) (hd : 0 < d) (hw : 0 ≤ w) {a t : ℝ}
 
 theorem sign_le (n : ℤ) (a : ℝ) : (sign n:ℝ)/10^6*a ≤ 0.268*|a| := by
   by_cases h : n < 0
-  · rw [sign,if_pos h,Int.cast_neg,Int.cast_ofNat]
+  · rw [sign,ite_eq_left h,Int.cast_neg,Int.cast_ofNat]
     linarith only [neg_le_abs a]
-  rw [sign,if_neg h,Int.cast_ofNat]
+  rw [sign,ite_eq_right h,Int.cast_ofNat]
   linarith only [le_abs_self a]
 
 theorem signed_le (x y : ℤ) (a t : ℝ) :

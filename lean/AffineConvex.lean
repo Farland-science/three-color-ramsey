@@ -1,5 +1,9 @@
-import AffineTop
-import Mathlib.Analysis.Convex.Combination
+module
+
+public import AffineTop
+public import Mathlib.Analysis.Convex.Combination
+
+@[expose] public section
 
 /-!
 # Extending the triple price over a patch

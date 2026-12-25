@@ -1,6 +1,10 @@
-import AffineAssemble
-import AffineOrders
-import AffFaces
+module
+
+public import AffineAssemble
+public import AffineOrders
+public import AffFaces
+
+@[expose] public section
 
 /-! The unconditional affine, finite diagonal and asymptotic theorems. -/
 namespace Page.Affine

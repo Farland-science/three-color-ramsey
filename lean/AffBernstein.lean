@@ -1,5 +1,9 @@
-import AffData
-import AffBernsteinPack
+module
+
+public import AffData
+public import AffBernsteinPack
+
+@[expose] public section
 
 /-! Degree-nine Bernstein reduction for the three affine slices. -/
 open Finset
@@ -201,7 +205,7 @@ private def packedSlice (o : Fin 3) : Packed :=
 private theorem slice_val (o : Fin 3) (a t e : ℝ) :
     (packedSlice o).val a t e = slice o a t e := by
   by_cases h : o = 0 <;> by_cases h' : o = 2 <;>
-    simp only [packedSlice, slice, h, h', if_true, if_false, poly_val] <;> rfl
+    simp only [packedSlice, slice, h, h', ite_true, ite_false, poly_val] <;> rfl
 
 private theorem den_pos (o : Fin 3) (i : Fin 10) : 0 < (faceData o i).1 := by
   fin_cases o <;> fin_cases i <;> decide +kernel

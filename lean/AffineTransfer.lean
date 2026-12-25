@@ -1,4 +1,8 @@
-import AffineCycle
+module
+
+public import AffineCycle
+
+@[expose] public section
 
 /-! Transfer a comparison to a window with the same radius and additive constant. -/
 
@@ -27,11 +31,11 @@ private theorem transfer_charge (v : Rates) (k : Orders) (d : Col) (m : ℕ) :
     charge v (fun c => if d = c then m else k c) = v d * m + transferOff v k d := by
   unfold charge transferOff
   rw [← add_sum_erase _ _ (mem_univ d), filter_ne]
-  simp only [if_true]
+  simp only [ite_true]
   congr 1
   apply sum_congr rfl
   intro c hc
-  rw [if_neg (Ne.symm (mem_erase.mp hc).1)]
+  rw [ite_eq_right (Ne.symm (mem_erase.mp hc).1)]
 
 variable {V : Type} {χ : V → V → Col} {Y Z : Finset V}
     {S : Book} {n : ℕ} {u : Rates} {k : Orders}
@@ -62,14 +66,14 @@ private theorem transfer_column (htight : Tight S n u χ Y k) (hy : Avoids χ k 
     intro c
     by_cases h : d = c
     · subst c
-      simpa only [b, if_true] using hm
-    · simp only [b, if_neg h, le_refl]
+      simpa only [b, ite_true] using hm
+    · simp only [b, ite_eq_right h, le_refl]
   have hZ : Avoids χ b Z := by
     intro c
     by_cases h : d = c
     · subst c
-      simpa only [b, if_true] using hav
-    · rw [show b c = k c from if_neg h]
+      simpa only [b, ite_true] using hav
+    · rw [show b c = k c from ite_eq_right h]
       exact fun B hB => hy c B (hB.trans hz)
   have h := transfer_weighted htight hw b hb hz hne hZ
   unfold b at h
