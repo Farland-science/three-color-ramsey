@@ -1,0 +1,455 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Built AffineStatement
+Built ProfileBase
+Built PageCore
+Built PageTests
+Built PageColumn
+Built AffineGrades
+Built PageTwin
+Built PageAim
+Built PageTerms
+Built AffineCoverDefs
+Built AffineCycle
+Built AffineClosing
+Built AffineFiniteCover
+Built AffineRaw
+Built AffineBook
+Built PageScaledExp
+Built PageExp
+Built PageFraction
+Built AffineGrid
+Built TwinData
+Built AffineLinear
+Built AffineProfiles
+Built AffData
+Built AffineTop
+Built AffineThird
+Built AffineCubic
+Built AffineThirdWindow
+Built AffineConclusion
+Built AffineMix
+Built AffineTransfer
+Built AffineLinearProof
+Built AffineFirstRun
+Built AffineFirstRows0
+Built AffineFirstRows1
+Built AffineFirstRows2
+Built AffineFirstRows3
+Built AffineFirstRows4
+Built AffineFirstRows5
+Built AffineFirstRows6
+Built AffineFirstRows7
+Built AffineFirstData
+Built AffineDiv
+Built AffinePair
+Built AffineFee
+Built AffineBands
+Built AffinePairChain
+Built AffinePairRows1238
+Built AffinePairRows1260
+Built AffinePairRows1279
+Built AffinePairRows1295
+Built AffinePairRows1310
+Built AffinePairRows1326
+Built AffinePairRows1338
+Built AffinePairRows1352
+Built AffinePairRows1368
+Built AffinePairRows1379
+Built AffinePairRows1392
+Built AffinePairRows1408
+Built AffinePairData
+Built AffinePatches
+Built AffineConvex
+Built PageGrid
+Built AffinePrices
+Built PageVariational
+Built PageEngine
+Built PageShape
+Built PageRoom
+Built PageFine
+Built PagePivot
+Built PageThreshold
+Built PageExtremal
+Built PageWorld
+Built PageStationary
+Built PageShifts
+Built PageRegular
+Built PageGram
+Built PagePayments
+Built PageDiagonal
+Built PageAverage
+Built PageCommon
+Built PageMaximum
+Built PageTransfer
+Built PageSchur
+Built PageMoment
+Built PageDeviation
+Built PageGeneralTilt
+Built PageStandard
+Built PageEnvelope
+Built PageSingle
+Built AffineOffer
+Built PageTwinPower
+Built PageUniversal
+Built PageData
+Built PageQuad
+Built PageNat
+Built PageTree
+Built PageChecker
+Built TwinCheck
+Built TwinGeometry
+Built PageBalance
+Built PageTranslation
+Built PageAffine
+Built PageSafety
+Built PageBounds
+Built TwinTangent
+Built TwinShape
+Built TwinTile0
+Built TwinTile1
+Built TwinTile2
+Built TwinTile3
+Built TwinTile4
+Built TwinTile5
+Built TwinProof
+Built AffGeometry
+Built AffBernsteinPack
+Built AffBernstein
+Built AffineAssemble
+Built AffineOrders
+Built AffQuad
+Built AffRapid
+Built AffVerify
+Built AffLower
+Built AffCorner
+Built AffTranslation
+Built AffBalance
+Built AffChecker
+Built AffSafety
+Built AffBounds
+Built AffFaceRule
+Built AffTile00
+Built AffTile01
+Built AffTile02
+Built AffTile03
+Built AffTile04
+Built AffTile05
+Built AffTile06
+Built AffTile07
+Built AffTile08
+Built AffTile09
+Built AffTile10
+Built AffTile11
+Built AffTile12
+Built AffTile13
+Built AffTile14
+Built AffTile15
+Built AffTile16
+Built AffTile17
+Built AffTile18
+Built AffTile19
+Built AffTile20
+Built AffTile21
+Built AffTile22
+Built AffTile23
+Built AffTile24
+Built AffTile25
+Built AffTile26
+Built AffTile27
+Built AffTile28
+Built AffTile29
+Built AffFaces
+Built AffineMain
+Replayed AffineStatement 13
+claims objects 1 declarations 13 skipped 0
+Replayed ProfileBase 34
+Replayed PageCore 20
+Replayed PageTests 101
+Replayed PageColumn 30
+Replayed AffineGrades 38
+Replayed PageTwin 40
+Replayed PageAim 56
+Replayed PageTerms 10
+Replayed AffineCoverDefs 1
+Replayed AffineCycle 36
+Replayed AffineClosing 52
+Replayed AffineFiniteCover 2
+Replayed AffineRaw 63
+Replayed AffineBook 1471
+Replayed PageScaledExp 9
+Replayed PageExp 9
+Replayed PageFraction 68
+Replayed AffineGrid 46
+Replayed TwinData 85
+Replayed AffineLinear 46
+Replayed AffineProfiles 4
+Replayed AffData 202
+Replayed AffineTop 46
+Replayed AffineThird 47
+Replayed AffineCubic 17
+Replayed AffineThirdWindow 2
+Replayed AffineConclusion 12
+Replayed AffineMix 14
+Replayed AffineTransfer 14
+Replayed AffineLinearProof 23
+Replayed AffineFirstRun 8
+Replayed AffineFirstRows0 31
+Replayed AffineFirstRows1 31
+Replayed AffineFirstRows2 31
+Replayed AffineFirstRows3 31
+Replayed AffineFirstRows4 31
+Replayed AffineFirstRows5 31
+Replayed AffineFirstRows6 31
+Replayed AffineFirstRows7 25
+Replayed AffineFirstData 1
+Replayed AffineDiv 3
+Replayed AffinePair 83
+Replayed AffineFee 16
+Replayed AffineBands 13
+Replayed AffinePairChain 8
+Replayed AffinePairRows1238 68
+Replayed AffinePairRows1260 59
+Replayed AffinePairRows1279 50
+Replayed AffinePairRows1295 47
+Replayed AffinePairRows1310 50
+Replayed AffinePairRows1326 38
+Replayed AffinePairRows1338 44
+Replayed AffinePairRows1352 50
+Replayed AffinePairRows1368 35
+Replayed AffinePairRows1379 41
+Replayed AffinePairRows1392 50
+Replayed AffinePairRows1408 20
+Replayed AffinePairData 1
+Replayed AffinePatches 56
+Replayed AffineConvex 14
+Replayed PageGrid 3
+Replayed AffinePrices 148
+Replayed PageVariational 14
+Replayed PageEngine 78
+Replayed PageShape 6
+Replayed PageRoom 15
+Replayed PageFine 8
+Replayed PagePivot 15
+Replayed PageThreshold 18
+Replayed PageExtremal 25
+Replayed PageWorld 66
+Replayed PageStationary 23
+Replayed PageShifts 18
+Replayed PageRegular 28
+Replayed PageGram 23
+Replayed PagePayments 10
+Replayed PageDiagonal 12
+Replayed PageAverage 18
+Replayed PageCommon 28
+Replayed PageMaximum 10
+Replayed PageTransfer 5
+Replayed PageSchur 7
+Replayed PageMoment 25
+Replayed PageDeviation 28
+Replayed PageGeneralTilt 13
+Replayed PageStandard 2
+Replayed PageEnvelope 9
+Replayed PageSingle 13
+Replayed AffineOffer 1
+Replayed PageTwinPower 19
+Replayed PageUniversal 5
+Replayed PageData 154
+Replayed PageQuad 89
+Replayed PageNat 41
+Replayed PageTree 29
+Replayed PageChecker 6
+Replayed TwinCheck 13
+Replayed TwinGeometry 37
+Replayed PageBalance 72
+Replayed PageTranslation 10
+Replayed PageAffine 10
+Replayed PageSafety 10
+Replayed PageBounds 10
+Replayed TwinTangent 12
+Replayed TwinShape 10
+Replayed TwinTile0 1249
+Replayed TwinTile1 1172
+Replayed TwinTile2 1368
+Replayed TwinTile3 1228
+Replayed TwinTile4 1473
+Replayed TwinTile5 1333
+Replayed TwinProof 1
+Replayed AffGeometry 27
+Replayed AffBernsteinPack 133
+Replayed AffBernstein 148
+Replayed AffineAssemble 8
+Replayed AffineOrders 6
+Replayed AffQuad 79
+Replayed AffRapid 115
+Replayed AffVerify 33
+Replayed AffLower 10
+Replayed AffCorner 5
+Replayed AffTranslation 60
+Replayed AffBalance 162
+Replayed AffChecker 3
+Replayed AffSafety 10
+Replayed AffBounds 6
+Replayed AffFaceRule 2
+Replayed AffTile00 290
+Replayed AffTile01 318
+Replayed AffTile02 556
+Replayed AffTile03 367
+Replayed AffTile04 346
+Replayed AffTile05 437
+Replayed AffTile06 346
+Replayed AffTile07 360
+Replayed AffTile08 640
+Replayed AffTile09 1
+Replayed AffTile10 1
+Replayed AffTile11 311
+Replayed AffTile12 486
+Replayed AffTile13 465
+Replayed AffTile14 451
+Replayed AffTile15 304
+Replayed AffTile16 325
+Replayed AffTile17 353
+Replayed AffTile18 612
+Replayed AffTile19 570
+Replayed AffTile20 1
+Replayed AffTile21 668
+Replayed AffTile22 339
+Replayed AffTile23 360
+Replayed AffTile24 353
+Replayed AffTile25 430
+Replayed AffTile26 332
+Replayed AffTile27 402
+Replayed AffTile28 304
+Replayed AffTile29 283
+Replayed AffFaces 1
+Replayed AffineMain 8
+proof objects 160 declarations 24442 skipped 0
+Page.Affine.affine_bound matches Page.Affine.AffineClaim
+Page.Affine.five_planes matches Page.Affine.FivePlaneClaim
+Page.Affine.three_orders matches Page.Affine.TripleOrderClaim
+Page.Affine.graph_rate matches Page.Affine.RateClaim
+Page.Affine.log_order matches Page.Affine.OrderClaim
+Page.Affine.ramsey matches Page.Affine.RamseyClaim
+Page.Affine.root matches Page.Affine.RootClaim
+Page.maximum #[propext, Quot.sound, Classical.choice]
+Page.norm_bound #[propext, Quot.sound, Classical.choice]
+Page.transfer #[propext, Quot.sound, Classical.choice]
+Page.moment #[propext, Classical.choice, Quot.sound]
+Page.deviation #[propext, Classical.choice, Quot.sound]
+Page.entropy_shape #[propext, Classical.choice, Quot.sound]
+Page.small_shift #[propext, Classical.choice, Quot.sound]
+Page.general_tilt #[propext, Classical.choice, Quot.sound]
+Page.envelopes #[propext, Quot.sound, Classical.choice]
+Page.gram #[propext, Quot.sound, Classical.choice]
+Page.cover #[propext, Classical.choice, Quot.sound]
+Page.Twin.shapes #[propext, Classical.choice, Quot.sound]
+Page.room_exists #[propext, Quot.sound, Classical.choice]
+Page.fine_exists #[propext, Quot.sound, Classical.choice]
+Page.Avoid.pivot #[propext, Quot.sound, Classical.choice]
+Page.Allowed.neighborhood #[propext, Quot.sound, Classical.choice]
+Page.column_cost #[propext, Quot.sound, Classical.choice]
+Page.bounded #[propext, Quot.sound, Classical.choice]
+Page.World.stationary #[propext, Quot.sound, Classical.choice]
+Page.World.shift_control #[propext, Quot.sound, Classical.choice]
+Page.World.regular #[propext, Quot.sound, Classical.choice]
+Page.World.tilted_dot #[propext, Quot.sound, Classical.choice]
+Page.World.pivot_payment #[propext, Quot.sound, Classical.choice]
+Page.World.diagonal_payment #[propext, Quot.sound, Classical.choice]
+Page.World.lower #[propext, Quot.sound, Classical.choice]
+Page.World.upper #[propext, Quot.sound, Classical.choice]
+Page.World.impossible #[propext, Quot.sound, Classical.choice]
+Page.exclude #[propext, Quot.sound, Classical.choice]
+Page.common #[propext, Quot.sound, Classical.choice]
+Page.universal #[propext, Quot.sound, Classical.choice]
+Page.standard_comparison #[propext, Quot.sound, Classical.choice]
+Page.linear_comparison #[propext, Classical.choice, Quot.sound]
+Page.linear_offer #[propext, Classical.choice, Quot.sound]
+Page.pair_comparison #[propext, Classical.choice, Quot.sound]
+Page.Checked.div_sound #[propext, Classical.choice, Quot.sound]
+Page.Checked.exp_upper #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.tangent #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.lines_lower #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.full_triangle #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.exhaustive #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.child_value #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.corner_bound #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.accepts_sound #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.square_ok #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.original #[propext, Classical.choice, Quot.sound]
+Page.Affine.Rapid.balance #[propext, Classical.choice, Quot.sound]
+Page.Affine.Rapid.direct_eval #[propext, Classical.choice, Quot.sound]
+Page.Affine.face_rule #[propext, Classical.choice, Quot.sound]
+Page.Affine.faces #[propext, Classical.choice, Quot.sound]
+Page.Affine.geometry #[propext, Classical.choice, Quot.sound]
+Page.Affine.bernstein #[propext, Classical.choice, Quot.sound]
+Page.Affine.poly_positive #[propext, Classical.choice, Quot.sound]
+Page.Affine.poly_growth #[propext, Classical.choice, Quot.sound]
+Page.Affine.positive #[propext, Classical.choice, Quot.sound]
+Page.Affine.anchor #[propext, Classical.choice, Quot.sound]
+Page.Affine.mix_sound #[propext, Quot.sound, Classical.choice]
+Page.Affine.window_transfer #[propext, Quot.sound, Classical.choice]
+Page.Affine.close #[propext, Classical.choice, Quot.sound]
+Page.Affine.close_uniform #[propext, Classical.choice, Quot.sound]
+Page.Affine.permute_window #[propext, Classical.choice, Quot.sound]
+Page.Affine.first_sound #[propext, Quot.sound, Classical.choice]
+Page.Affine.first_records #[propext, Quot.sound, Classical.choice]
+Page.Affine.fee_sound #[propext, Classical.choice, Quot.sound]
+Page.Affine.pair_sound #[propext, Quot.sound, Classical.choice]
+Page.Affine.pair_records #[propext, Classical.choice, Quot.sound]
+Page.Affine.prices #[propext, Classical.choice, Quot.sound]
+Page.Affine.patch_cover #[propext, Classical.choice, Quot.sound]
+Page.Affine.extend #[propext, Classical.choice, Quot.sound]
+Page.Affine.tri_envelope #[propext, Classical.choice, Quot.sound]
+Page.Affine.tri_bill #[propext, Classical.choice, Quot.sound]
+Page.Affine.tri_approved #[propext, Classical.choice, Quot.sound]
+Page.Affine.third_sound #[propext, Quot.sound, Classical.choice]
+Page.Affine.single_windows #[propext, Classical.choice, Quot.sound]
+Page.Affine.double_windows #[propext, Classical.choice, Quot.sound]
+Page.Affine.triple_window #[propext, Classical.choice, Quot.sound]
+Page.Affine.all_windows #[propext, Classical.choice, Quot.sound]
+Page.Affine.all_planes #[propext, Classical.choice, Quot.sound]
+Page.Affine.five_from_windows #[propext, Classical.choice, Quot.sound]
+Page.Affine.simultaneous #[propext, Classical.choice, Quot.sound]
+Page.Affine.unequal_of_plane #[propext, Classical.choice, Quot.sound]
+Page.Affine.equal_orders #[Classical.choice, propext, Quot.sound]
+Page.Affine.three_orders_from #[propext, Classical.choice, Quot.sound]
+Page.Affine.diagonal_rate #[propext, Classical.choice, Quot.sound]
+Page.Affine.exp_bound #[propext, Classical.choice, Quot.sound]
+Page.Affine.eventually_below #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover00 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover01 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover02 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover03 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover04 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover05 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover06 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover07 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover08 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover09 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover10 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover11 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover12 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover13 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover14 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover15 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover16 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover17 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover18 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover19 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover20 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover21 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover22 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover23 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover24 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover25 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover26 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover27 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover28 #[propext, Classical.choice, Quot.sound]
+Page.Affine.Box.cover29 #[propext, Classical.choice, Quot.sound]
+Page.Affine.affine_bound #[propext, Classical.choice, Quot.sound]
+Page.Affine.five_planes #[propext, Classical.choice, Quot.sound]
+Page.Affine.three_orders #[propext, Quot.sound, Classical.choice]
+Page.Affine.graph_rate #[propext, Classical.choice, Quot.sound]
+Page.Affine.log_order #[propext, Classical.choice, Quot.sound]
+Page.Affine.ramsey #[propext, Quot.sound, Classical.choice]
+Page.Affine.root #[propext, Classical.choice, Quot.sound]
+PASS 7 endpoints

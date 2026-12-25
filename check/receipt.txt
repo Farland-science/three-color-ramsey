@@ -1,0 +1,12 @@
+one-active tests 12004 entropy 12 gaps 0.0000000457341118 0.0000000005575323 0.0000000010072276
+planes 12236 diagonal exponent 146559/50000 log base gap 0.0000137524164198
+pair leaves 1491 {3: 475, 1: 357, 0: 331, 2: 230, 5: 98} minimum gap 0.0000008730039571
+triple leaves 14 {4: 14} minimum gap 0.0000063147159823
+two-variable polynomial 0 (1184, 17)
+two-variable polynomial 1 (853, 17)
+two-variable polynomial 2 (1055, 17)
+two-variable polynomial 3 (899, 19)
+two-variable polynomial 5 (1514, 19)
+three-variable polynomial 4
+PASS 75941
+PASS

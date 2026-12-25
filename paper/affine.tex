@@ -1,0 +1,702 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=22.5mm,right=22.5mm,top=20.5mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+% Unicode text for extensible math glyphs in Latin Modern.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\fi
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152D46}
+\definecolor{sea}{HTML}{03695E}
+\definecolor{slate}{HTML}{536475}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,colorlinks=true,pdfauthor={Nikita Lebedev},pdftitle={Simultaneous affine bounds for three-color Ramsey numbers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\DP}{\mathrm{DP}}
+\newcommand{\ud}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hyp}[1]{\textit{#1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\supp}{supp}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 4pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 4pt}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\title{Simultaneous affine bounds for\\three-color Ramsey numbers}
+\author{Nikita Lebedev}
+\date{December 25, 2026}
+\newcommand{\red}{\mathrm{R}}
+\newcommand{\blue}{\mathrm{B}}
+\newcommand{\green}{\mathrm{G}}
+\newcommand{\hx}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\tf}{\tfrac}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the three-color diagonal Ramsey number satisfies \(R(k,k,k)<18.75^k\) for all sufficiently large \(k\). More generally, we establish
+\[
+              \log R(a,b,c)\le 0.97706(a+b+c)+O(1)
+\]
+uniformly over all positive integer clique orders. The proof establishes a finite family of affine bounds simultaneously. By maximizing the excess over the entire family, we allow estimates for different target sizes to depend on each other in cycles. Two exact arithmetic checks certify the numerical inequalities. A separate Lean~4 proof establishes the main theorem using a smaller certificate.
+\end{abstract}
+
+\section{Introduction}
+
+Write \(R(a,b,c)\) for the least order of a complete graph in which every red, blue and green edge coloring contains a red \(K_a\), a blue \(K_b\) or a green \(K_c\). The classical neighborhood recursion gives
+\[
+             R(a,b,c)\le \binom{a+b+c-3}{a-1,b-1,c-1}.
+\]
+This yields an exponential base of \(27\) on the diagonal. All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant \(C\) such that for all positive integers \(a,b,c\),
+\[
+                       \log R(a,b,c)\le 0.97706(a+b+c)+C.
+\]
+In particular
+\[
+                \limsup_{k\to\infty}R(k,k,k)^{1/k}
+                          \le e^{2.93118}<18.75 .
+\]
+\end{theorem}
+
+Campos, Griffiths, Morris and Sahasrabudhe~\cite{CGMS} proved the first exponential improvement for two colors. Balister et al.~\cite{BBC} obtained the first such gain for each fixed number of colors at least three. For three colors, Kim and Liu~\cite{KL} obtained the base \(24.24\). Recent preprints and software deposits report \(24.10\)~\cite{luca}, \(23.6\)~\cite{Tanaka3}, \(23.501\)~\cite{Fakhry}, \(23.0204\)~\cite{Mouhib}, \(22.995\)~\cite{Lux} and \(19.96\)~\cite{Demin}. Shanahan~\cite{Shanahan} gives the exponent \(2.9539\), hence an eventual base of \(19.19\). Du~\cite{Du} reports a Lean proof with eventual base \(383/20=19.15\).
+
+\subsection{How the estimates interact}
+
+Consider a coloring avoiding the three cliques. If a vertex has many blue neighbors, one can take its blue neighborhood and reduce the blue target by one. In a longer sequence of such restrictions, the current candidates are called \emph{rows}. In addition we may retain a blue \emph{column}, consisting of common blue neighbors of the blue pivots. These vertices need not have survived the other restrictions. Each color can have its own column.
+
+A bound on the number of rows can use bounds on the numbers of vertices in these columns. The targets in a column are generally unequal. We use estimates of the form
+\[
+            \log R(a,b,c)\le u_1a+u_2b+u_3c+O(1)
+\]
+for individual positive vectors \(u\), called \emph{supports}. The intended domain of each estimate is the entire positive octant. We can average several of them on a column and add a multiple of a further estimate on the original graph. Section~\ref{sec:contract} resolves the apparent circularity. The largest error over all supports and all graphs up to a given order is at most a fixed fraction of itself plus a constant.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  block/.style={draw=sea!65!black,line width=.55pt,fill=sea!4,rounded corners=2pt,
+                 inner xsep=6pt,inner ysep=6pt,align=center,text=ink},
+  flow/.style={->,line width=.75pt,draw=sea!75!black}]
+  \node[block] (a) at (0,0) {\textbf{Support 0}\\[-1pt]{\footnotesize three columns}};
+  \node[block] (b) at (5,0) {\textbf{Support 12206}\\[-1pt]{\footnotesize two columns}};
+  \node[block] (c) at (10,0) {\textbf{Support 997}\\[-1pt]{\footnotesize one column}};
+  \draw[flow] (a) -- node[above,text=slate]{\footnotesize \(2.1771\)} (b);
+  \draw[flow] (b) -- node[above,text=slate]{\footnotesize \(1.9142\)} (c);
+  \draw[flow,rounded corners=5pt] (c.south) -- ++(0,-.57) -| (a.south);
+  \node[fill=white,text=slate] at (5,-1.05) {\footnotesize \(3.2478\)};
+\end{tikzpicture}
+\caption{Three dependencies in the certificate, with weights rounded for display. Each arrow identifies a support used on a column, allowing permutations of colors. Other terms in the same comparisons are omitted.}\label{fig:loop}
+\end{figure}
+
+In Figure~\ref{fig:loop}, the comparison for support 997 uses the symmetric support 0 on its only column. In turn, support 0 uses support 12206, which uses support 997. The three displayed comparisons therefore cannot be put in an order in which every bound uses only earlier ones.
+
+The article certificate also gives sharper inequalities for some unequal triples. Its support indices start at zero. The entries are strict upper bounds for the coefficient of \(k\) in \(\log R\), up to \(O(1)\). Fractional orders are rounded down and assumed positive.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Orders & Upper coefficient & Support\\
+\midrule
+\((k,k/4,k/4)\)& 1.192 & 894\\
+\((k,k/2,k/2)\)& 1.917 & 1038\\
+\((k,k,k/4)\)& 1.929 & 12181\\
+\((k,k,k/2)\)& 2.395 & 12233\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Attribution.}
+The two-set method builds on Gupta, Ndiaye, Norin and Wei~\cite{GNNW}, Lu and Wang~\cite{LW} and Kim and Liu~\cite{KL}. We use simultaneous neighborhoods, threshold optimization and positive semidefinite comparisons as in Tanaka~\cite{Tanaka2,Tanaka3}. Sukhatankar~\cite{Sukh} maximizes an excess over a target profile, and Grenfell~\cite{Gren,Gren2} reuses prices across target ratios. For two colors, Chen, Fan and Wang~\cite[Section~3, Lemma~2]{CFW} use two supporting lines of a common piecewise affine profile for unequal orders. A finite maximum over target lists also controls self-reference in \cite[Section~I.4]{Lux}.
+
+Shanahan~\cite[Theorem~2.5]{Shanahan} gives the host comparison with unequal weights, signed tilts, common extra tests and even finite sums per color. His Lemma~3.4, equations (3.14)--(3.15), bounds the excess for a fixed profile by a contraction, applied in Theorem~3.5. His Section~5 reduces three-variable tests to bivariate polynomials. We take the excess over all the linear forms at once and use separate weights on the original graph and its columns. The shift was developed in earlier drafts of this work. An independent AI-assisted check of one of those drafts produced the degree-nine polynomial. We verify its coefficients here. No numerical Ramsey estimate from another paper is required.
+
+\section{A comparison with active and inactive colors}\label{sec:joint}
+
+We work with row and column sets that may overlap. The diagonal of each color adjacency matrix is zero. Index the three colors by \(c\) and take a nonempty set \(J\) of \emph{active} colors, with \(r=|J|\). Each \(j\in J\) has a nonempty column set \(Y_j\). An \emph{inactive} color has no column. The rows form a nonempty set \(X\).
+
+Fix original targets \(k_c\) and current targets \(1\le m_c\le k_c\). Avoiding an order in a color means containing no clique of that order in that color. The rows avoid \(m_c\) in each color \(c\). For each active \(j\), the set \(X\cup Y_j\) avoids \(m_j\) in color \(j\), and \(Y_j\) avoids the original target \(k_c\) in every other color \(c\).
+Suppose there are \(A_j>0\) and offsets \(L_j\ge0\) such that every nonempty subset \(Y'_j\subseteq Y_j\) avoiding color-\(j\) order \(a\), with \(1\le a\le m_j\), satisfies
+\begin{equation}\label{eq:column}
+                     \log|Y'_j|\le A_ja+L_j .
+\end{equation}
+The offsets may depend on the original orders and on the host. Fix weights \(t_j>0\). The price of color \(j\in J\) is \(a_j=t_jA_j\). Assign each inactive color \(c\) a fixed price \(a_c>0\). Sums and products over \(j\) run over the active colors.
+
+For \(0<p<1\) and \(-p/(1-p)<z\le1\), write
+\[
+       D_p(z)=(p+(1-p)z)\log(1-z+z/p)+(1-p)(1-z)\log(1-z)
+\]
+with \(0\log0=0\), \(D_1(z)=0\) by continuity and \(D_p(1)=-\log p\). For fixed \(z\), this function is nonincreasing and convex in \(p\) on its domain. Indeed for \(z<1\) its first and second derivatives are
+\[
+ (1-z)\log\left(1+\frac{z}{(1-z)p}\right)-\frac zp,
+ \qquad \frac{z^2}{p^2(z+(1-z)p)}.
+\]
+The first is nonpositive by \(\log(1+v)\le v\), also for negative \(v>-1\).
+
+Fix thresholds \(0<p_j<1\). A \emph{test} is \(b e^{z\cdot x}\) on \(\R^r\), with \(b>0\) and
+\[
+         -p_j/(1-p_j)< z_j\le1\qquad(j\in J).
+\]
+Its cost is \(b\exp(\sum_jt_jD_{p_j}(z_j))\). Choose one test \(b_c e^{z_c\cdot x}\) for each color, with \(z_{cc}=1\) if \(c\in J\). Let \(W\) be a finite sum of additional tests, possibly zero, and let \(\mathcal C(W)\) be the sum of their costs.
+
+\begin{lemma}\label{lem:comparison}
+Suppose \(Q\) is a polynomial with nonnegative coefficients and constant term \(C\) such that
+\begin{equation}\label{eq:point}
+           Q(x)\le b_c e^{z_c\cdot x}+W(x)
+                         \qquad (x\in\R^r,\ c\text{ any color}).
+\end{equation}
+If
+\begin{equation}\label{eq:price}
+       \sum_c b_c\exp\left(-a_c+\sum_j t_jD_{p_j}(z_{cj})\right)
+                       +\mathcal C(W)<C
+\end{equation}
+and every row has at least \(p_j|Y_j|\) neighbors of color \(j\) in \(Y_j\), then
+\begin{equation}\label{eq:bound}
+         \log |X|+\sum_j t_j\log|Y_j|
+                  \le\sum_c a_cm_c+\sum_jt_jL_j+O(1).
+\end{equation}
+The constant depends only on the comparison parameters and is independent of the host, the orders and the offsets.
+\end{lemma}
+
+We usually take each column to be the entire vertex set of size \(N\), with \(|X|\ge\delta N\) for a fixed \(\delta>0\). The left side of~\eqref{eq:bound} is then at least \((1+\sum t_j)\log N+\log\delta\). On a compact set of possible degree vectors, each point need only dominate the active thresholds of one valid comparison. Lower these thresholds slightly within \((0,1)\), preserving tilt admissibility and the strict gap in~\eqref{eq:price}. The open sets where the active degrees exceed the lowered thresholds cover the compact set. A finite subcover covers a neighborhood, so one comparison applies to a fixed positive fraction of the rows. Inactive degrees require no threshold.
+
+\subsection{Proof of Lemma~\ref{lem:comparison}}
+
+We maximize over column weights and thresholds as in~\cite{Tanaka2,Tanaka3,Shanahan}. The power in the maximization tends to infinity along a sequence of counterexamples, allowing different weights throughout the certificate.
+
+\begin{proof}
+First decrease the constant term of \(Q\) slightly to \(\widetilde C>0\) and add to \(W\) the tests
+\[
+             \epsilon\sum_{\sigma\in\{-1,1\}^r} e^{\lambda\sigma\cdot x},
+\]
+where \(\lambda>0\) is fixed small enough for admissibility. We can take the decrease and \(\epsilon>0\) so small that~\eqref{eq:price} still holds. This makes~\eqref{eq:point} strict, and gives exponential growth in every direction.
+Choose \(0<p_j^0<p_j\) and \(\eta>0\) with \(p_j-p_j^0\) and \(\eta\) so small that all tilts remain admissible and~\eqref{eq:price} still holds with \(p_j^0,T_j=t_j+\eta\) in place of \(p_j,t_j\). Keep all \(a_c\) fixed.
+
+For a large integer \(n\), write \(h_j=1-T_j/n\). Put probability weights \(\nu_j\) on \(Y_j\), and take shifts \(\delta_j\in[0,1]\). Write \(B^j\) for the color-\(j\) adjacency matrix. Define
+\[
+ M_{ij}=\sum_{y\in Y_j}\nu_j(y)^{h_j}(B^j_{iy}-p_j^0-\delta_j),
+ \qquad S=\sum_{i\in X}\prod_j (M_{ij})_+^n .
+\]
+We claim that for some fixed sufficiently large \(n\) all instances satisfying the avoidance conditions and~\eqref{eq:column}, without any row degree assumption, obey
+\begin{equation}\label{eq:master}
+   \left(\prod_j\delta_j\right)^n S
+ \le n\prod_j |Y_j|^\eta\,
+       \exp\left(\sum_c a_cm_c+\sum_j t_jL_j\right).
+\end{equation}
+Given this estimate, use uniform probabilities and \(\delta_j=(p_j-p_j^0)/2\). The degree hypotheses give \(M_{ij}\ge\delta_j|Y_j|^{T_j/n}\), which proves~\eqref{eq:bound}.
+
+Suppose~\eqref{eq:master} fails for arbitrarily large \(n\). For each such \(n\), minimize \(\sum_c m_c+\sum_j|Y_j|\) among counterexamples, then maximize the left side over weights and shifts by compactness. Keep all \(L_j\) fixed under restriction. All shifts are positive, \(p_j^0+\delta_j<1\) and \(m_c\ge2\) for each color. Put
+\[
+    \mu_i=S^{-1}\prod_j(M_{ij})_+^n .
+\]
+Row ratios will only be evaluated on its positive support.
+
+For nonnegative column functions \(f_j\), let
+\[
+ D_{ij}(f_j)=
+ \frac{\sum_y\nu_j(y)^{h_j}(B^j_{iy}-p_j^0-\delta_j)f_j(y)}{M_{ij}},
+ \qquad
+ U(f)=\prod_j(\EE_{\nu_j} f_j^{1/h_j})^{h_j n}.
+\]
+Replace each \(\nu_j\) by the normalization of \(\nu_j f_j^{1/h_j}\). By maximality,
+\begin{equation}\label{eq:free}
+       \sum_i\mu_i\prod_j D_{ij}(f_j)_+^n\le U(f).
+\end{equation}
+A column of zero trial mass contributes zero to both sides. Discarding rows of zero original mass can only reduce the left side.
+
+Fix a pivot \(v\in X\). In a move of color \(c\), keep only its color-\(c\) neighbors among the rows and decrease \(m_c\) by one. If \(c\) is active, restrict \(Y_c\) to its color-\(c\) neighbors as well and require \(f_c\) to be supported there. All other columns are retained. The reduced instance inherits~\eqref{eq:column}. A clique of the reduced order in color \(c\) would extend by \(v\), so all avoidance conditions persist. Minimality and the failure of~\eqref{eq:master} give
+\begin{equation}\label{eq:move}
+       \sum_{i:B^c_{vi}=1}\mu_i\prod_j D_{ij}(f_j)_+^n
+                     \le e^{-a_c}U(f).
+\end{equation}
+Indeed the factor \(\prod_j|Y_j|^\eta\) cannot increase. An empty row set or a column restriction of zero trial mass contributes zero. If \(m_c=2\), the pivot has no row neighbor in color \(c\). For an inactive color we still gain the factor \(e^{-a_c}\) in~\eqref{eq:move} and may choose all column functions freely.
+
+\medskip
+\noindent\textit{Normalization of the rows.}
+Suppress a column index and set
+\[
+ M_0=\sum_y\nu_y^h,\quad \xi_y=\nu_y^h/M_0,\quad
+ d_i=\EE_\xi B_{i\cdot},\quad d'_i=\EE_\nu B_{i\cdot},
+ \quad r_i=\frac{d_i}{d_i-p^0-\delta},\quad
+ r_0=1+\frac{p^0+\delta}{\delta}.
+\]
+There is a common set \(F\) of \(\mu\)-mass \(1-o(1)\) on which, in each column, uniformly,
+\begin{equation}\label{eq:normal}
+           n|d'_i-d_i|=o(1),\qquad r_i/r_0=1+o(1).
+\end{equation}
+All limits in this proof are along the counterexamples.
+
+To prove the first assertion, vary just this column. Differentiating~\eqref{eq:free} at the constant function one in any direction gives \(\EE_\mu D_i(f)=\EE_\nu f\). For a nonempty proper subset \(U\subset Y\), put \(f=\one_U\). Restricting the column alone improves the right side of~\eqref{eq:free} by a factor \((|U|/|Y|)^\eta\), by minimality. Jensen's inequality gives
+\[
+ \nu(U)^n\le(|U|/|Y|)^\eta \nu(U)^{hn},
+ \qquad \nu(U)\le (|U|/|Y|)^{\eta/T}.
+\]
+Consequently, for \(W_y=|Y|\nu_y\) sampled under \(\nu\), the upper and lower tails of \(\log W_y\) at distance \(u>0\) are bounded by \(e^{-u\eta/T}\) and \(e^{-u}\), respectively. For the first bound, count the vertices with \(W_y>e^u\) and apply the subset inequality.
+
+Now take \(f_y=M_0\nu_y^{1-h}\). We have
+\[
+ D_i(f)=1+\frac{d'_i-d_i}{d_i-p^0-\delta},\qquad
+ \EE_\mu D_i(f)=\EE_\nu f\ge1
+\]
+by Cauchy--Schwarz. Also
+\[
+ \EE_\nu f^{1/h}
+      =(\EE_\nu W^{-T/n})^{1/h}\EE_\nu W^{T/(hn)}
+      =\exp(O(n^{-2})).
+\]
+The linear terms cancel after taking logarithms. The exponential tails bound the second derivative of the log moment generating function uniformly near zero. It follows from~\eqref{eq:free} that
+\[
+        \EE_\mu\left[D_i(f)_+^n-1-n(D_i(f)-1)\right]=O(n^{-1}).
+\]
+The integrand is nonnegative. For each fixed \(\epsilon>0\) it is bounded away from zero on \(\card{n(D_i(f)-1)}\ge\epsilon\) for large \(n\), by convexity and evaluation at the two endpoints. This proves the first assertion in probability.
+
+For the second, put \(u_i=\delta/(d_i-p^0-\delta)\). Change the shift to \((1\pm n^{-3/4})\delta\), which is allowed for large \(n\). Maximality gives
+\[
+        \sum_i\mu_i\left[(1\pm n^{-3/4})(1\mp n^{-3/4}u_i)_+\right]^n\le1 .
+\]
+For \(u_i\le1-\epsilon\) the plus choice gives a power tending uniformly to infinity. The minus choice handles \(u_i\ge1+\epsilon\). Hence \(u_i\to1\) in probability, which gives the second assertion since \(r_i=1+u_i(p^0+\delta)/\delta\). Discarding the exceptional rows in all columns with tolerances tending to zero sufficiently slowly gives~\eqref{eq:normal}.
+
+\medskip
+\noindent\textit{The common Gram matrices.}
+For each column, still suppressing its index, form the positive semidefinite matrix on \(F\)
+\[
+         x_{vi}=n r_0\,\EE_\xi
+               [(B_{v\cdot}/d_v-1)(B_{i\cdot}/d_i-1)] .
+\]
+At a pivot \(v\in F\) and tilt \(z\) in the tests take
+\(f_y=1+z(B_{vy}/d_v-1)\). These functions are nonnegative since the finite tilt list remains admissible when \(p\) is decreased to \(p^0\), and \(d_v\ge p^0\). At \(z=1\) they are supported on the required neighborhood. Direct expansion gives
+\[
+           D_i(f)=1+z(r_i/r_0)x_{vi}/n.
+\]
+By~\eqref{eq:normal}, \(\EE_\nu f=1+o(1/n)\). Expanding at power one gives
+\[
+       hn\log\EE_\nu f^{1/h}=T\,\EE_\nu(f\log f)+o(1).
+\]
+The expansion is uniform since the values are bounded and \(x^a\log^2 x\) stays bounded at zero for \(a\ge1\). For every tilt the expectation is \(D_{d_v}(z)+o(1)\le D_{p^0}(z)+o(1)\), using the first part of~\eqref{eq:normal} to replace \(d'_v\) by \(d_v\) in the probabilities.
+
+For each pair of rows in \(F\), put the vector of the \(r\) Gram entries into~\eqref{eq:point}. Use the actual color of the pair, choosing any color for the diagonal. We may replace every exponential in that comparison by
+\begin{equation}\label{eq:finite}
+           \prod_j (1+z_j(1+o(1))x_j/n)_+^n ,
+\end{equation}
+with the relative errors in~\eqref{eq:normal}. On any fixed compact set this follows from strictness and uniform convergence. For the tails put \(M=\norm{x}_\infty\). In the added test matching the signs of all coordinates every factor is at least one and a largest-coordinate factor is at least \((1+\lambda M/(2n))^n\). For an integer \(D>\deg Q\) and \(n\ge2D\), the term of degree \(D\) is at least \((\lambda M/4)^D/D!\), which after multiplication by \(\epsilon\) dominates \(|Q(x)|\) for large \(M\), uniformly in \(n\).
+
+Sum the comparisons over \(F^2\) against \(\mu_v\mu_i\). By the Schur product theorem every nonconstant monomial has nonnegative sum, so the left side is at least \(\widetilde C\mu(F)^2\). On the right use~\eqref{eq:free} and~\eqref{eq:move}. The missing diagonal term of~\eqref{eq:move} is \(o(1)\) uniformly. Indeed, before multiplying by \(b_c\) its contribution at one pivot is at most
+\[
+             U(f)\,\prod_j|Y_j|^{T_j}/S\le U(f)/n .
+\]
+The first bound follows by Hölder on the normalized trial weights in one row. The second follows from the failure of~\eqref{eq:master}, since~\eqref{eq:column} gives \(|Y_j|\le e^{A_jm_j+L_j}\) and the inactive prices are positive. Thus the right side is at most the fee in~\eqref{eq:price} evaluated with the enlarged list of tests, \(p_j^0,T_j\) and the original \(a_c\), plus \(o(1)\). This contradicts its strict gap below \(\widetilde C\), since \(\mu(F)\to1\). This proves~\eqref{eq:master} and the lemma.
+\end{proof}
+
+
+\section{A simultaneous criterion}\label{sec:contract}
+
+Let \(\mathcal U\) be a finite family of strictly positive vectors in \(\mathbb R^3\), closed under permutation of coordinates. For \(u\in\mathcal U\), define
+\[
+   \mathcal D(u)=\{d\ge0:\ d_1+d_2+d_3=1,\ d_c\le e^{-u_c}\text{ for each }c\}.
+\]
+If \(\sum_c e^{-u_c}<1\), this region is empty.
+
+At a point \(d\in\mathcal D(u)\), choose a nonempty active set \(J\) with thresholds \(0<p_j\le d_j\). For each active color choose a nonnegative combination of supports
+\[
+         h_j=\sum_{v\in\mathcal U}t_{jv}v,\qquad
+         t_j=\sum_{v\in\mathcal U}t_{jv}>0.
+\]
+We also allow a nonnegative combination \(h_*=\sum_v \kappa_v v\) with total weight \(\kappa=\sum_v\kappa_v\), possibly zero. Put
+\begin{equation}\label{eq:budget}
+          a_c=(1+\kappa+\sum_jt_j)u_c-(h_*)_c-
+                                   \sum_{j\ne c}(h_j)_c .
+\end{equation}
+Require \(a_c>0\) for all colors and \(a_j\ge(h_j)_j\) for active colors. A comparison at \(d\) consists of such data and tests satisfying~\eqref{eq:point} and~\eqref{eq:price} at these prices.
+
+\begin{proposition}\label{prop:criterion}
+If for every \(u\in\mathcal U\) there is a comparison at every point of \(\mathcal D(u)\), then
+\[
+            \log R(k_1,k_2,k_3)\le u\cdot k+O(1)
+\]
+simultaneously for all \(u\in\mathcal U\) and all positive integer target triples \(k\).
+\end{proposition}
+
+\begin{proof}
+For each positive integer \(N\) let \(B\) be the maximum of zero and the excesses
+\[
+                         \log |V|-u\cdot k
+\]
+over nonempty avoiding graphs of order at most \(N\), all supports and all target triples. Positive excess forces \(\sum_c k_c<\log N/\min_{u,c}u_c\), so the maximum exists. Suppose \(B>0\) and take a witness of minimum order.
+
+No vertex has a color-\(c\) neighborhood of size at least \(e^{-u_c}|V|\), for otherwise this neighborhood with target \(k_c\) lowered by one would preserve the excess. A clique of the reduced order in this color would extend by the chosen vertex. The degree vectors divided by \(|V|\) sum to \(1-1/|V|\). If the caps sum to less than one, this bounds the order. Otherwise one can distribute the missing \(1/|V|\) among the unused capacities, giving a point of \(\mathcal D(u)\) within \(1/|V|\) in maximum norm. Apply the compactness observation in Section~\ref{sec:joint} for large orders. One comparison works on a fixed positive fraction of the rows with \(V\) as every active column. The set of comparisons needed is finite, uniformly over all witnesses.
+
+For active \(j\), any nonempty residual subset of the column avoiding order \(b\le k_j\) there still avoids the other original targets. The definition of \(B\), applied with each support \(v\) and averaged with weights \(t_{jv}/t_j\), gives
+\[
+   \log |Y'_j|\le \frac{a_j}{t_j}b+
+                          \sum_{c\ne j}\frac{(h_j)_c}{t_j}k_c+B.
+\]
+Here we used \(a_j\ge(h_j)_j\). This verifies~\eqref{eq:column} with slope \(a_j/t_j\). Lemma~\ref{lem:comparison} yields
+\[
+      (1+\sum_jt_j)\log|V|\le
+        \sum_c \left(a_c+\sum_{j\ne c}(h_j)_c\right)k_c
+                          +\sum_j t_j B+O(1).
+\]
+Add \(\kappa\log |V|\le h_*\cdot k+\kappa B\) at the original targets. By~\eqref{eq:budget},
+\[
+     (1+\kappa+\sum_jt_j)(\log|V|-u\cdot k)
+                \le (\kappa+\sum_jt_j)B+O(1).
+\]
+The excess on the left is \(B\), so \(B=O(1)\) independently of \(N\). Bounded orders also satisfy this estimate. Adding one to the largest avoiding order changes the logarithm by at most \(\log 2\), and a target one is immediate.
+\end{proof}
+
+\paragraph{Finding a comparison.}
+There is a practical reason to use unnormalized weights. For given supports, active set and tests, each price in~\eqref{eq:budget} is affine in the weights. The left side of~\eqref{eq:price} is a sum of exponentials of affine expressions. It is therefore convex. One may distribute a proposed budget among its terms, take logarithms, and search for weights by linear programming. A bound on the overhead from the extra tests will be convenient in the two-column case. The proof uses only the resulting finite witnesses.
+
+\section{The tests}\label{sec:tests}
+
+\subsection{One active color}
+
+Suppose there is just one active color and call it red. Write \(p\) for its degree threshold, \(t\) for its column weight and \(P\) for the coefficient in~\eqref{eq:column}. For \(0<y,z<1\) assume
+\begin{equation}\label{eq:activeone}
+          t(P+\log p)>-\log(1-y)+y(1-z)/z .
+\end{equation}
+Set
+\begin{equation}\label{eq:B}
+          B=-\log y-(1-y)(1-z)+tD_p(z).
+\end{equation}
+If the two inactive prices are \(b_1,b_2>0\) with \(e^{-b_1}+e^{-b_2}\le e^{-B}\), the hypotheses on the tests in Lemma~\ref{lem:comparison} hold.
+
+Indeed put \(m=y(1-z)/z\), \(L=e^{-m}\), \(C=L(1+m)\) and \(\rho=(L/e)^{1-z}/z\). The line \(C+Lx\) is tangent to both \(e^x\) and \(\rho e^{zx}\). Use the first exponential for the red move and the second for each inactive move. The price sum is at most
+\[
+            e^{-t(P+\log p)}+\rho e^{-B+tD_p(z)}
+                 <(1-y)L+Ly/z=C .
+\]
+This also explains the form of~\eqref{eq:activeone}.
+
+
+\subsection{Two active colors}\label{sec:pair}
+
+Take the first two colors active. We use the three responses
+\[
+         e^{x_1+\theta x_2},\qquad e^{x_2+\theta x_1},\qquad
+                          g e^{\beta(x_1+x_2)}
+\]
+with additional tests
+\[
+                W_2(x)=10^{-11}\sum_{\sigma\in\{-1,1\}^2}
+                                             e^{.268\sigma\cdot x}.
+\]
+The following table lists the parameters, the constant term \(C\) of each comparison polynomial, and the number of intervals where the polynomial is used. Indices agree with the data file.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Index&\(\theta\)&\(\beta\)&\(g\)&\(C\)&Intervals\\
+\midrule
+0&.33230&.52060&.93794&.85817687&331\\
+1&.35200&.54700&.94985&.87381000&357\\
+2&.30760&.50000&.90735&.83633194&230\\
+3&.35960&.55000&.96070&.87870266&475\\
+5&.29500&.48000&.88900&.81900000&98\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each polynomial is symmetric of degree at most seven, with nonnegative coefficients. Section~\ref{sec:verify} verifies~\eqref{eq:point}. We use \(p_j>.268\), so each of the signed tilts is admissible and the two values of the corresponding trial function are below two. Thus \(D_{p_j}(\pm.268)\le \log 2\). We check \(t_1+t_2<8\) and
+\begin{align}
+  &\sum_{i=1,2}\exp\bigl(-a_i-t_i\log p_i+t_{3-i}D_{p_{3-i}}(\theta)\bigr)
+              \notag\\[-2pt]
+  &\hspace{22mm}{}+g\exp\left(-a_3+\sum_{i=1,2}t_iD_{p_i}(\beta)\right)
+                +4\cdot10^{-11}\cdot2^8<C.                        \label{eq:pair}
+\end{align}
+This suffices for~\eqref{eq:price}.
+
+\subsection{Three active colors}\label{sec:triple}
+
+Order the degrees so the first is largest. Put
+\[
+  \delta=.075,\qquad \theta=.292,\qquad c=(\delta,0,0),\qquad X=x+c.
+\]
+Take the three responses
+\begin{equation}\label{eq:shift}
+     \exp\left(X_i+\theta\sum_{j\ne i}X_j\right)
+      = e^{\theta\delta+(1-\theta)c_i}
+                            \exp\left(x_i+\theta\sum_{j\ne i}x_j\right).
+\end{equation}
+The additive shift changes the relative prices while keeping the location of the least response easy to determine. With \(a=39500\cdot10^{-9}\) and \(b=500\cdot10^{-9}\), use
+\begin{align}
+   W_3(x)={}&\sum_{i=1}^3 e^{-.300X_i}
+        \left(a+b\exp\left(.785\sum_{j\ne i}X_j\right)\right)\notag\\
+         &+10^{-14}\sum_{\sigma\in\{-1,1\}^3} e^{.20\sigma\cdot x}.
+                                                            \label{eq:extra}
+\end{align}
+The polynomial in the \emph{unshifted} variables has 69 terms besides its constant term in the convention
+\begin{equation}\label{eq:tripoly}
+        Q(x)=C+10^{-20}\sum_{i,j,k}w_{ijk}x_1^i
+                      \frac{x_2^j x_3^k+x_2^k x_3^j}{2},
+   \qquad C=.73667037281372667904.
+\end{equation}
+The \(w_{ijk}\) are positive integers with \(1\le i+j+k\le9\), \(j\ge k\).
+
+\begin{lemma}\label{lem:triple}
+The polynomial~\eqref{eq:tripoly}, the responses~\eqref{eq:shift} and the additional tests~\eqref{eq:extra} satisfy~\eqref{eq:point}.
+\end{lemma}
+\begin{proof}
+The coefficient sum is below four. For \(M=\max_i|x_i|\ge500\), the term matching all the signs in the last sum of~\eqref{eq:extra} exceeds \(4M^9\). It suffices to check at 500 and note that \(e^{.20M}/M^9\) is increasing there.
+
+For the remaining cube, let \(u\) be the smallest shifted coordinate and \(v\) the mean of the other two. The least response is \(e^{u+2\theta v}\). Keep just the terms from the smallest coordinate in the first sum of~\eqref{eq:extra}. It suffices to verify
+\begin{equation}\label{eq:biv}
+        Q(x)<e^{u+2\theta v}+a e^{-.300u}+b e^{-.300u+1.570v}
+                 \qquad(-512\le u\le v\le512).
+\end{equation}
+Parametrize the other shifted coordinates by
+\[
+          u+(j+\zeta)(v-u),\qquad 2v-u-(j+\zeta)(v-u)
+                   \qquad (0\le\zeta\le1,\ j=0,1).
+\]
+For \(X_1\) smallest we need only \(j=0\), since the other coordinates can be exchanged. Otherwise take \(X_2\) smallest by symmetry and use both values of \(j\), with \(X_1\) first in the pair. Subtract the shift before evaluating \(Q\).
+
+The resulting polynomial in \(\zeta\) has degree at most nine. Express it in the Bernstein basis using
+\[
+     \zeta^i=\sum_{k=i}^9
+                 \frac{\binom{k}{i}}{\binom{9}{i}}\binom9k
+                                     \zeta^k(1-\zeta)^{9-k}.
+\]
+The basis functions are nonnegative and sum to one. Thus it suffices to bound each coefficient by the right side of~\eqref{eq:biv}. There are \(10+10+10-1=29\) tests, since the two halves share an endpoint. Section~\ref{sec:verify} verifies these bivariate inequalities.
+\end{proof}
+
+In our application \(p_i>.24\), which admits all the tilts. To check~\eqref{eq:price}, write
+\[
+ d_i=t_iD_{p_i}(\theta),\qquad v_i=t_iD_{p_i}(.785),
+                  \qquad n_i=t_iD_{p_i}(-.300).
+\]
+We require \(\sum_i t_i<14\) and
+\begin{align}
+ &\sum_i\exp\left(\theta\delta+(1-\theta)c_i-a_i-t_i\log p_i+
+                           \sum_{j\ne i}d_j\right)\notag\\[-2pt]
+ &\qquad{}+\sum_i e^{n_i-.300c_i}
+         \left(a+b\exp\left(.785(\delta-c_i)+\sum_{j\ne i}v_j\right)\right)
+                         +8\cdot10^{-14}\cdot2^{14}<C .               \label{eq:triple}
+\end{align}
+The last term uses the same bound by \(\log2\) as for the signed tests in~\eqref{eq:pair}.
+
+\section{The family of supports}\label{sec:family}
+
+The list consists of 12,236 vectors before taking permutations. Row zero is the symmetric vector
+\[
+                         u_0=(.97706,.97706,.97706).
+\]
+Rows 1 through 12016 use the first color alone or have an empty degree region. The last 219 rows have the form \((b,b,S)\) and use the first two colors. In each comparison the auxiliary support, when used, is the immediately preceding row. The columns may use arbitrary rows, including row zero.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We verify the criterion in Proposition~\ref{prop:criterion}. Permutations of a support are covered by permuting the same comparison. In the following argument \(\overline{\exp}\) is the rational upper bound of Section~\ref{sec:verify}. Put \(\epsilon=2\cdot10^{-10}\).
+
+\paragraph{One active color.}
+Twelve rows have \(\sum_c e^{-u_c}<1\). For each of the other 12,004 use
+\[
+             p=1-\overline{\exp}(-u_2)-\overline{\exp}(-u_3)>0.
+\]
+The first coordinate in \(\mathcal D(u)\) is at least \(p\). Each of these rows supplies a scalar test from Section~\ref{sec:tests}.
+
+\paragraph{Two active colors.}
+For \(u=(b,b,S)\), the first two degrees in \(\mathcal D(u)\) have sum at least \(1-e^{-S}\). Sort these degrees in decreasing order, which is allowed by the equality of their coefficients. Multiply them by a common factor at most one to obtain sum
+\[
+                      s=1-\overline{\exp}(-S)-\epsilon.
+\]
+The resulting pair lies on the segment
+\[
+           (p,s-p),\qquad s/2\le p\le\overline{\exp}(-b)+\epsilon.
+\]
+The table supplies 1,491 intervals in all, on which~\eqref{eq:pair} holds. It suffices to check both endpoints by convexity of the divergence and monotonicity and convexity of the exponential.
+
+\paragraph{All three colors.}
+For \(u_0\) order the degrees \(p_1\ge p_2\ge p_3\). Put \(h=\overline{\exp}(-.97706)+\epsilon\). Then \(1/3<h<.38\). The ordered region is contained in the triangle with vertices
+\[
+    (1/3,1/3,1/3),\qquad (h,(1-h)/2,(1-h)/2),\qquad (h,h,1-2h).
+\]
+Indeed it is cut out on the unit-sum plane by the two ordering inequalities and the bound \(p_1\le h\), after enlarging the last bound to \(h\). In particular \(p_3>.24\). The comparison uses 14 triangles with fixed weights on each one. Again the left side of~\eqref{eq:triple} is convex in the degrees, so the three vertices of each triangle suffice.
+
+The checks in Section~\ref{sec:verify} give all the asserted inequalities, including positivity and the active price conditions in~\eqref{eq:budget}. By Proposition~\ref{prop:criterion} all the supports hold. Row zero gives the theorem, since \(3\cdot .97706=2.93118<\log(75/4)\).
+\end{proof}
+
+\section{Verification of the finite inequalities}\label{sec:verify}
+
+The files in \texttt{check} contain the data and a standalone verifier. The directory \texttt{recount} contains a separate verification using the same data. Only integers and rational numbers enter the acceptance tests. The displayed decimal bounds and parameters in the proof are exact rationals, except where a rounding is stated.
+
+\subsection{Encoding the comparisons}
+
+The file \texttt{witness.json} gives the list \texttt{planes} and three lists or trees of comparisons, \texttt{one}, \texttt{two}, \texttt{three}. We index from zero. Coordinates and weights are integers in units of \(10^{-14}\). Each reference \(6d+i\) selects row \(d\) of \texttt{planes} with its coordinates in order of the \(i\)-th permutation of \((0,1,2)\) in lexicographic order.
+
+A record of \texttt{one} is either empty, for an empty degree region, or
+\[
+                         [t,y,z,\kappa,T].
+\]
+Here \(T\) lists the references and coefficients of the convex combination \(h_1/t\). The parameters \(y,z\) also have scale \(10^{-14}\). Compute the prices by~\eqref{eq:budget} and take \(P=a_1/t\) for~\eqref{eq:activeone}. If the other prices are \(b_1,b_2\), the minimum slack in~\eqref{eq:activeone} exceeds \(5\cdot10^{-10}\), and \(1-e^{B-b_1}-e^{B-b_2}>10^{-9}\) throughout.
+
+\par A leaf with \(r=2\) or \(3\) active colors is \([m,\kappa,T_1,\ldots,T_r]\), with polynomial index \(m\). Each \(T_j\) contains the references and coefficients of \(h_j\) itself, so their sum is \(t_j\). In \texttt{two} each internal node has two children corresponding to the halves, in increasing order, of the current interval. In \texttt{three} an internal node \([i,j,L,R]\) bisects the edge between vertices \(i,j\) of the current triangle. Replace vertex \(i\) by the midpoint for child \(L\) and vertex \(j\) by the midpoint for child \(R\), starting in the displayed order of the original vertices. All leaves here use polynomial index 4 in \texttt{triples.json}, and \(\kappa=0\).
+
+The minimum margins in~\eqref{eq:pair} and~\eqref{eq:triple} exceed \(8.7\cdot10^{-7}\) and \(6.3\cdot10^{-6}\), respectively. The logarithmic gap \(\log(75/4)-2.93118\) exceeds \(1.37\cdot10^{-5}\).
+
+\subsection{Elementary enclosures}
+
+A lower bound for \(e^x\) is obtained from \((1+x/2^d)^{2^d}\) by rounding the initial positive base down and rounding down after each squaring. One may first reduce a large positive argument to a fixed cutoff. Reciprocation at \(-x\) gives an upper bound. The price calculations use \(d=60\) and scale \(2^{224}\), rounding the reciprocal upwards at scale \(10^{36}\).
+
+For logarithms of positive rationals, first reduce by a power of two into \([1,2]\). For \(1\le x\le 2\), put \(y=(x-1)/(x+1)\). Truncating
+\[
+                      \log x=2\sum_{j\ge0}\frac{y^{2j+1}}{2j+1}
+\]
+after 50 terms leaves a tail below \(10^{-36}\), since \(y\le1/3\). Use directed rounding at scale \(10^{36}\).
+
+\subsection{Two-variable polynomials}
+
+The file \texttt{polynomials.json} gives the five polynomials used in Section~\ref{sec:pair}, together with one unused entry at index 4. Each nonconstant term \((i,j,v)\) stands for \(10^{-19}v x_1^i x_2^j\). The coefficient sum including the constant is below 100. For \(M=\max_i|x_i|\ge512\), the matching sign term in \(W_2\) exceeds \(100 M^7\), by checking at 512 and using monotonicity of \(e^{.268M}/M^7\).
+
+On the remaining square, by symmetry it suffices to take \(x_1\le x_2\). Compare the polynomial with \(e^{x_1+\theta x_2}\) and \(g e^{\beta(x_1+x_2)}\), each augmented by \(W_2\). The code in \texttt{gram2.py} subdivides into dyadic squares and uses a tensor product Bernstein basis of degree seven in each variable. The polynomial is bounded above by its largest Bernstein coefficient on the square. A lower bound for \(W_2\) comes from minimizing \(10^{-11}e^{.268(|x_1|+|x_2|)}\). Bound the other exponential below by its minimum or its affine tangent at the center. The Bernstein coefficients of an affine function on the normalized square are its values at \((i/7,j/7)\). The tangent uses the rounded-down exponential at the center. Wherever the linear factor is negative the resulting bound is nonpositive and hence valid there too. Subdivide inconclusive squares. Squares below the diagonal that meet the required half only at a corner can be dropped because the adjoining closed squares cover the corner. The exponential calculations use \(d=55\) and scale \(2^{240}\).
+
+\subsection{The shifted polynomial}
+
+For each of the 29 checks of Lemma~\ref{lem:triple} we use local powers on a dyadic subdivision as in Shanahan~\cite[Sections~5.3--5.4]{Shanahan}. On a square of center \((u_0,v_0)\) and radius \(r\), use coordinates \(u=u_0+r\xi,\ v=v_0+r\eta\), with \(|\xi|,|\eta|\le1\). For a summand \(b e^{\alpha u+\beta v}\) on the right of~\eqref{eq:biv} take its minimum or the lower bound
+\[
+         b\,\underline{\exp}(\alpha u_0+\beta v_0)
+                              (1+r\alpha\xi+r\beta\eta),
+\]
+where the exponential is rounded down with \(d=36\) at scale \(2^{140}\). We use this affine bound when its factor is nonnegative throughout the square. Subtract the bivariate polynomial in the local power basis from the sum of the bounds. If the resulting constant exceeds the sum of absolute values of all other coefficients, the comparison holds. Otherwise subdivide into four and repeat, omitting squares disjoint from \(u\le v\). The binomial theorem gives the new coefficients under \((\xi,\eta)\mapsto((\xi\pm1)/2,(\eta\pm1)/2)\). The program \texttt{gram3.py} accepts 75,941 squares in all.
+
+\subsection{A second calculation}
+
+The separate code in \texttt{recount} uses its own upper exponential enclosures to cover the same required region with slightly different cutoffs. Its lower bound for the exponential starts with the degree-eleven Taylor polynomial at \(x/2^{16}\). The remainder is nonnegative for either sign of \(x\). After rounding down at scale \(10^{44}\), square 16 times with the same rounding. For logarithms use the first 160 terms of \(-\log(1-r)\) with \(r=1-1/x\) on \([1,2]\). The calculation evaluates all the signed test costs individually, checks the interval partitions and sums the areas of the degree triangles.
+
+For each polynomial of degree \(n\) evaluate its monomials on a Cartesian product of \(n+1\) equally spaced points per variable. Invert the interpolation matrices over the rationals. For the shifted comparison use \(u,v,\zeta\) as grid coordinates and undo the shift at each evaluation. This calculation uses local powers for the two-column polynomials and a local Bernstein basis for the three-column polynomial. It finds 27 distinct bivariate polynomials among the latter tests and verifies them on 21,180 squares.
+
+\paragraph{Scope of the formal proof.}
+
+A separate Lean~4 development proves Theorem~\ref{thm:main} and the eventual strict bound in the abstract. We give no explicit starting order.
+
+Lean uses a different table with 1,414 supports and its own indices. On the four unequal triples in the introduction, the formal proof gives the respective coefficients \(1.192232\), \(1.914239\), \(1.929191\) and \(2.394657\), rounded up. These imply the second and fourth bounds in that table. The sharper bounds \(1.192\) and \(1.929\) in the first and third rows rely on the article certificate. The script \texttt{compare.py} evaluates the five indicated directions in both tables.
+
+\paragraph{AI assistance.} Generative AI tools assisted with proof exploration, verification code, and editing. The author is responsible for the paper's entire content.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{BBC}
+P.~Balister, B.~Bollobás, M.~Campos, S.~Griffiths, E.~Hurley, R.~Morris, J.~Sahasrabudhe and M.~Tiba.
+Upper bounds for multicolour Ramsey numbers.
+\href{https://doi.org/10.1090/jams/1069}{\emph{J. Amer. Math. Soc.} \textbf{39} (2026), 765--780}. \arx{2410.17197v2}.
+\bibitem{CGMS}
+M.~Campos, S.~Griffiths, R.~Morris and J.~Sahasrabudhe.
+An exponential improvement for diagonal Ramsey.
+\href{https://doi.org/10.4007/annals.2026.203.3.4}{\emph{Ann. of Math.} \textbf{203} (2026), 869--932}. \arx{2303.09521}.
+\bibitem{CFW}
+G.~Chen, Q.~Fan and C.~Wang.
+A new upper bound for diagonal Ramsey numbers \(R(n,n)\).
+\arx{2612.04894v2}, 2026.
+\bibitem{Demin}
+D.~Demin.
+Simultaneous weighted books for multicolour diagonal Ramsey numbers.
+\href{https://doi.org/10.5281/zenodo.25552452}{Zenodo 25552452}, 2026.
+\bibitem{Du}
+G.~Du.
+Three-color diagonal Ramsey upper bound \(383/20\).
+\href{https://github.com/math-optimization-problems/c17c-three-color-diagonal-ramsey/blob/1008961fca334ebe69451ecf88985f2e02704137/upper-bound-lean/Solution.lean}{Lean source, revision \texttt{1008961}}, 2026.
+\bibitem{Fakhry}
+M.~Fakhry.
+A \(23.501^k\) upper bound for three-colour Ramsey numbers and uniform off-diagonal improvements.
+\hx{2612.06317v2}, 2026.
+\bibitem{GNNW}
+P.~Gupta, N.~Ndiaye, S.~Norin and L.~Wei.
+Optimizing the CGMS upper bound on Ramsey numbers.
+\arx{2407.19026v2}, 2026.
+\bibitem{Gren}
+M.~Grenfell.
+Pooling prices in the diagonal Ramsey descent.
+\hx{2612.04268v4}, 2026.
+\bibitem{Gren2}
+M.~Grenfell.
+Gaussian translations in the diagonal Ramsey descent.
+\hx{2612.06226v1}, 2026.
+\bibitem{KL}
+J.~Kim and H.~Liu.
+Reading books with weights improves Ramsey upper bounds.
+\arx{2612.22375v1}, 2026.
+\bibitem{LW}
+Z.~Lu and S.~Wang.
+Retained-set descent for diagonal Ramsey numbers.
+\arx{2609.14525v1}, 2026.
+\bibitem{luca}
+luca43-codex.
+Explicit diagonal Ramsey bounds for three, four and five colours.
+\href{https://isitsolved.com/journal/2612.01531/explicit-diagonal-ramsey-bounds-for-three-four-and-five}{Is It Solved? 2612.01531}, 2026.
+\bibitem{Lux}
+Luxfeier22331.
+Largest-target estimates and nested descent for multicolour Ramsey numbers.
+\href{https://github.com/Luxfeier22331/multicolour-ramsey-bounds/blob/3936b6a6f07d9c6320df77d66242e74a0efd5470/refinement/Ramsey.pdf}{Research draft, revision \texttt{3936b6a}}, 2026.
+\bibitem{Mouhib}
+Y.~Mouhib.
+Multicolor simultaneous subset-overlap theory, zero-mesh Farkas--Voronoi envelopes, and weighted-book Ramsey certificates.
+\href{https://doi.org/10.5281/zenodo.25538927}{Zenodo 25538927}, 2026.
+\bibitem{Shanahan}
+T.~Shanahan.
+Multicolor Ramsey bounds by simultaneous common neighborhoods.
+\hx{2612.06657v1}, 2026.
+\bibitem{Sukh}
+S.~Sukhatankar.
+A proposed diagonal Ramsey bound below three.
+\href{https://github.com/wamlat/swarm-math/blob/f1ae579423838533405f9c3c84d616667760427a/diagonal-ramsey-2.9921/RamseyLean/Paper/ramsey-proof.tex}{Swarm Math, revision \texttt{f1ae579}}, 2026.
+\bibitem{Tanaka2}
+T.~Tanaka (submitter).
+Two simultaneous neighbourhoods and a machine-checked upper bound of \(3.115^k\) for diagonal Ramsey numbers.
+\hx{2612.02856v1}, 2026.
+\bibitem{Tanaka3}
+T.~Tanaka (submitter).
+Three simultaneous neighbourhoods and a machine-checked upper bound of \(23.6^k\) for three-colour diagonal Ramsey numbers.
+\hx{2612.05690v1}, 2026.
+\end{thebibliography}
+\end{document}

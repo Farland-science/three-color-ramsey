@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the metadata below."
+title: "Simultaneous affine bounds for three-color Ramsey numbers"
+authors:
+  - family-names: Lebedev
+    given-names: Nikita
+type: software
+version: "1.0.0"
+date-released: 2026-12-25
+keywords:
+  - Ramsey theory
+  - combinatorics
+  - formal verification
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Simultaneous affine bounds for three-color Ramsey numbers"
+  authors:
+    - family-names: Lebedev
+      given-names: Nikita
+  year: 2026
+  month: 12
+  notes: "Preprint, December 25, 2026."

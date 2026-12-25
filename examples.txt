@@ -1,0 +1,11 @@
+Orders | article row, coefficient | compact row, coefficient | compact implies printed bound
+(1, 1, 1) | 0 2.93118 | 0 2.93118 | yes
+(4, 1, 1) | 894 1.191702700315265 | 173 1.192231417185565 | no
+(2, 1, 1) | 1038 1.91660238732777 | 264 1.9142380804481 | yes
+(4, 4, 1) | 12181 1.92875829075726 | 1369 1.92919075981682 | no
+(2, 2, 1) | 12233 2.39449398865072 | 1410 2.39465659938814 | yes
+Reference cycle (article rows)
+0 uses 12206 with weight 2.17710636359606
+12206 uses 997 with weight 1.91418499801937
+997 uses 0 with weight 3.2477698585341
+PASS

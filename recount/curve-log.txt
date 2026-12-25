@@ -1,0 +1,8 @@
+Two columns 0 2638
+Two columns 1 2524
+Two columns 2 2515
+Two columns 3 2578
+Two columns 4 3187
+Two columns 5 2917
+Three columns 4 distinct polynomials 27 leaves 21180
+Polynomial recount passed.
